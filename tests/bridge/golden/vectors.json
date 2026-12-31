@@ -1,0 +1,6144 @@
+{
+ "field_fingerprints": [
+  {
+   "absent": false,
+   "name": "plain string",
+   "path": "a",
+   "sha256": "add251790d75f2453c25a29fbb12ca076505b7402ce6ecc76a230993619e4218",
+   "yaml": "a: hello world\n"
+  },
+  {
+   "absent": false,
+   "name": "unicode",
+   "path": "a",
+   "sha256": "9a56578637ca7281f82e8dd9304015d3d3e2506f3ff6956e3bf26506b1a7dc7f",
+   "yaml": "a: \"café ☃ 😀\"\n"
+  },
+  {
+   "absent": false,
+   "name": "folded",
+   "path": "a",
+   "sha256": "7fea0c669d3bf6424dd04cbe578adc5891e45af6f24a8d0d4aa5b52fd01718e5",
+   "yaml": "a: >\n  one\n  two\n"
+  },
+  {
+   "absent": false,
+   "name": "literal",
+   "path": "a",
+   "sha256": "2bb4d2e5c2ef25c8bcc12db7d0330a0a8d54a285cd8bf84b709774671e861f00",
+   "yaml": "a: |\n  one\n  two\n"
+  },
+  {
+   "absent": false,
+   "name": "nested map sorted",
+   "path": "a",
+   "sha256": "240028d17deca1f9fcc077b87224a335677c25fa0f14a4717515630ee9ae42b5",
+   "yaml": "a:\n  z: 1\n  b: [x, w]\n  \"é\": 2\n"
+  },
+  {
+   "absent": false,
+   "name": "integer",
+   "path": "a",
+   "sha256": "7cd91c4f4ffdd41760e497aa0ad64c99c692e7962b98b697b6725018ddbf8f1e",
+   "yaml": "a: 23\n"
+  },
+  {
+   "absent": false,
+   "name": "negative integer",
+   "path": "a",
+   "sha256": "d9b0cb6cd80068c65930533b65b6e4ee51ae672edf7e570b941f2b0381a2d33c",
+   "yaml": "a: -7\n"
+  },
+  {
+   "absent": false,
+   "name": "null",
+   "path": "a",
+   "sha256": "f3a0891dfa637a2c3ef95cbbdaf7c7927f1f135984884719e641214285dfa0c6",
+   "yaml": "a: null\n"
+  },
+  {
+   "absent": false,
+   "name": "false",
+   "path": "a",
+   "sha256": "f31334156d7e5209dfc90f4f42f19e829fa93f75741665019395b045576b09a5",
+   "yaml": "a: false\n"
+  },
+  {
+   "absent": false,
+   "name": "true",
+   "path": "a",
+   "sha256": "a56ab70691a68282d1c92ad09d3cfc1eb7a1b1ad3ad4f8fc9520cbac7af63d8f",
+   "yaml": "a: true\n"
+  },
+  {
+   "absent": false,
+   "name": "empty list",
+   "path": "a",
+   "sha256": "044fac51c36081662955b836ad0affe71fdda39a23ee72612bc650c662aefc4d",
+   "yaml": "a: []\n"
+  },
+  {
+   "absent": false,
+   "name": "empty map",
+   "path": "a",
+   "sha256": "6016f9aa161dc4f5625d7af17c95a4ddf02b6eefe95ae403967515feeeb898a7",
+   "yaml": "a: {}\n"
+  },
+  {
+   "absent": false,
+   "name": "quoted numeric-looking",
+   "path": "a",
+   "sha256": "bfc122984227fe1719bdf386f0bd3a48bc22d2da556066fc76dc142fd7dcc355",
+   "yaml": "a: \"0123\"\n"
+  },
+  {
+   "absent": false,
+   "name": "quoted bool-looking",
+   "path": "a",
+   "sha256": "d0dbc22e89e54ea4582b2d67005ab9d58157fa53f844249d78168d8d50683923",
+   "yaml": "a: 'on'\n"
+  },
+  {
+   "absent": false,
+   "name": "quoted date-looking",
+   "path": "a",
+   "sha256": "da8cbf5389f0f23e0b87a70ea3b2b923d15d6f6e45417950e7bdf0cedb5c166c",
+   "yaml": "a: \"2026-06-20\"\n"
+  },
+  {
+   "absent": false,
+   "name": "escapes",
+   "path": "a",
+   "sha256": "e4638bf0ae4adea11718ce57baca5544ef16f41a593088a8121b798676a57f9e",
+   "yaml": "a: \"tab\\there \\\"q\\\" back\\\\slash \\u0001\"\n"
+  },
+  {
+   "absent": false,
+   "name": "deep path",
+   "path": "a.b.c",
+   "sha256": "e6f0d9acb1f0bd3e319e065897a9d4c9f9933748ef2424b3d0adb9e6fa49dc2f",
+   "yaml": "a:\n  b:\n    c: 5\n"
+  },
+  {
+   "absent": true,
+   "name": "absent",
+   "path": "missing",
+   "sha256": "398b676e47d03a29016ee92fe378b8b4f1b3e965390c4c64ce78d27f79df74d1",
+   "yaml": "a: 1\n"
+  },
+  {
+   "absent": true,
+   "name": "absent nested",
+   "path": "a.zzz",
+   "sha256": "398b676e47d03a29016ee92fe378b8b4f1b3e965390c4c64ce78d27f79df74d1",
+   "yaml": "a:\n  b: 1\n"
+  }
+ ],
+ "hazards": [
+  {
+   "name": "yes-bool",
+   "python_reads_as": "{'a': True}",
+   "yaml": "a: yes\n"
+  },
+  {
+   "name": "on-bool",
+   "python_reads_as": "{'a': True}",
+   "yaml": "a: on\n"
+  },
+  {
+   "name": "date",
+   "python_reads_as": "{'a': datetime.date(2026, 6, 20)}",
+   "yaml": "a: 2026-06-20\n"
+  },
+  {
+   "name": "datetime",
+   "python_reads_as": "{'a': datetime.datetime(2026, 6, 20, 10, 0)}",
+   "yaml": "a: 2026-06-20 10:00:00\n"
+  },
+  {
+   "name": "float",
+   "python_reads_as": "{'a': 1.5}",
+   "yaml": "a: 1.5\n"
+  },
+  {
+   "name": "exp",
+   "python_reads_as": "{'a': '1e3'}",
+   "yaml": "a: 1e3\n"
+  },
+  {
+   "name": "underscore-int",
+   "python_reads_as": "{'a': 1000}",
+   "yaml": "a: 1_000\n"
+  },
+  {
+   "name": "octal",
+   "python_reads_as": "{'a': 511}",
+   "yaml": "a: 0777\n"
+  },
+  {
+   "name": "hex",
+   "python_reads_as": "{'a': 31}",
+   "yaml": "a: 0x1f\n"
+  },
+  {
+   "name": "sexagesimal",
+   "python_reads_as": "{'a': 90}",
+   "yaml": "a: 1:30\n"
+  },
+  {
+   "name": "alias",
+   "python_reads_as": "{'a': 1, 'b': 1}",
+   "yaml": "a: &x 1\nb: *x\n"
+  },
+  {
+   "name": "merge",
+   "python_reads_as": "{'a': {'b': 1}}",
+   "yaml": "a: {<<: {b: 1}}\n"
+  },
+  {
+   "name": "int-key",
+   "python_reads_as": "{1: 'a'}",
+   "yaml": "1: a\n"
+  },
+  {
+   "name": "tag",
+   "python_reads_as": "{'a': '5'}",
+   "yaml": "a: !!str 5\n"
+  },
+  {
+   "name": "special-float",
+   "python_reads_as": "{'a': inf}",
+   "yaml": "a: .inf\n"
+  }
+ ],
+ "history_cases": [
+  {
+   "current": {
+    "claims": [
+     {
+      "claim_id": "PROJ-alpha/c001",
+      "record_id": "PROJ-alpha",
+      "section": "personal_contributions",
+      "statement_sha256": "3924ca4edf4d1539ef6f99b37493b076e24f48268aac337592168939833cfd0a"
+     },
+     {
+      "claim_id": "PROJ-alpha/c002",
+      "record_id": "PROJ-alpha",
+      "section": "personal_contributions",
+      "statement_sha256": "fffb9d0eefafcc9a0bc1b81ac80f47126d09d26143e005142e898f083394a8d2"
+     },
+     {
+      "claim_id": "PROJ-alpha/c003",
+      "record_id": "PROJ-alpha",
+      "section": "validation",
+      "statement_sha256": "b5659fb0b5610c1d3fd16c615ce2dd32c886e7dd256cdc22b3edb06319e3c035"
+     },
+     {
+      "claim_id": "PROJ-beta/c001",
+      "record_id": "PROJ-beta",
+      "section": "personal_contributions",
+      "statement_sha256": "426a23a472f1bd281198124d2f2d0eced3ee94a0e72bca9ac8cfb2995ad75ebc"
+     },
+     {
+      "claim_id": "PROJ-beta/c002",
+      "record_id": "PROJ-beta",
+      "section": "personal_contributions",
+      "statement_sha256": "661d4391b1c7d2bd8bf9a9be7de10bbeff8b1d2f4cc324d35a13ef0910078988"
+     },
+     {
+      "claim_id": "PROJ-beta/c003",
+      "record_id": "PROJ-beta",
+      "section": "validation",
+      "statement_sha256": "5db1949e228a6e7c5896f74aedbf2bf074f47d5d0c671d9aaf4014bc68c7329d"
+     }
+    ],
+    "lock_version": 1,
+    "retired_claim_ids": []
+   },
+   "historical": [
+    {
+     "label": "v1",
+     "lock": {
+      "claims": [
+       {
+        "claim_id": "PROJ-alpha/c001",
+        "record_id": "PROJ-alpha",
+        "section": "personal_contributions",
+        "statement_sha256": "3924ca4edf4d1539ef6f99b37493b076e24f48268aac337592168939833cfd0a"
+       },
+       {
+        "claim_id": "PROJ-alpha/c002",
+        "record_id": "PROJ-alpha",
+        "section": "personal_contributions",
+        "statement_sha256": "fffb9d0eefafcc9a0bc1b81ac80f47126d09d26143e005142e898f083394a8d2"
+       },
+       {
+        "claim_id": "PROJ-alpha/c003",
+        "record_id": "PROJ-alpha",
+        "section": "validation",
+        "statement_sha256": "b5659fb0b5610c1d3fd16c615ce2dd32c886e7dd256cdc22b3edb06319e3c035"
+       },
+       {
+        "claim_id": "PROJ-beta/c001",
+        "record_id": "PROJ-beta",
+        "section": "personal_contributions",
+        "statement_sha256": "426a23a472f1bd281198124d2f2d0eced3ee94a0e72bca9ac8cfb2995ad75ebc"
+       },
+       {
+        "claim_id": "PROJ-beta/c002",
+        "record_id": "PROJ-beta",
+        "section": "personal_contributions",
+        "statement_sha256": "661d4391b1c7d2bd8bf9a9be7de10bbeff8b1d2f4cc324d35a13ef0910078988"
+       },
+       {
+        "claim_id": "PROJ-beta/c003",
+        "record_id": "PROJ-beta",
+        "section": "validation",
+        "statement_sha256": "5db1949e228a6e7c5896f74aedbf2bf074f47d5d0c671d9aaf4014bc68c7329d"
+       }
+      ],
+      "lock_version": 1,
+      "retired_claim_ids": []
+     }
+    }
+   ],
+   "name": "same",
+   "problems": []
+  },
+  {
+   "current": {
+    "claims": [
+     {
+      "claim_id": "PROJ-alpha/c001",
+      "record_id": "PROJ-alpha",
+      "section": "personal_contributions",
+      "statement_sha256": "3924ca4edf4d1539ef6f99b37493b076e24f48268aac337592168939833cfd0a"
+     },
+     {
+      "claim_id": "PROJ-alpha/c002",
+      "record_id": "PROJ-alpha",
+      "section": "personal_contributions",
+      "statement_sha256": "fffb9d0eefafcc9a0bc1b81ac80f47126d09d26143e005142e898f083394a8d2"
+     },
+     {
+      "claim_id": "PROJ-alpha/c003",
+      "record_id": "PROJ-alpha",
+      "section": "validation",
+      "statement_sha256": "b5659fb0b5610c1d3fd16c615ce2dd32c886e7dd256cdc22b3edb06319e3c035"
+     },
+     {
+      "claim_id": "PROJ-beta/c001",
+      "record_id": "PROJ-beta",
+      "section": "personal_contributions",
+      "statement_sha256": "426a23a472f1bd281198124d2f2d0eced3ee94a0e72bca9ac8cfb2995ad75ebc"
+     },
+     {
+      "claim_id": "PROJ-beta/c002",
+      "record_id": "PROJ-beta",
+      "section": "personal_contributions",
+      "statement_sha256": "661d4391b1c7d2bd8bf9a9be7de10bbeff8b1d2f4cc324d35a13ef0910078988"
+     }
+    ],
+    "lock_version": 1,
+    "retired_claim_ids": []
+   },
+   "historical": [
+    {
+     "label": "v1",
+     "lock": {
+      "claims": [
+       {
+        "claim_id": "PROJ-alpha/c001",
+        "record_id": "PROJ-alpha",
+        "section": "personal_contributions",
+        "statement_sha256": "3924ca4edf4d1539ef6f99b37493b076e24f48268aac337592168939833cfd0a"
+       },
+       {
+        "claim_id": "PROJ-alpha/c002",
+        "record_id": "PROJ-alpha",
+        "section": "personal_contributions",
+        "statement_sha256": "fffb9d0eefafcc9a0bc1b81ac80f47126d09d26143e005142e898f083394a8d2"
+       },
+       {
+        "claim_id": "PROJ-alpha/c003",
+        "record_id": "PROJ-alpha",
+        "section": "validation",
+        "statement_sha256": "b5659fb0b5610c1d3fd16c615ce2dd32c886e7dd256cdc22b3edb06319e3c035"
+       },
+       {
+        "claim_id": "PROJ-beta/c001",
+        "record_id": "PROJ-beta",
+        "section": "personal_contributions",
+        "statement_sha256": "426a23a472f1bd281198124d2f2d0eced3ee94a0e72bca9ac8cfb2995ad75ebc"
+       },
+       {
+        "claim_id": "PROJ-beta/c002",
+        "record_id": "PROJ-beta",
+        "section": "personal_contributions",
+        "statement_sha256": "661d4391b1c7d2bd8bf9a9be7de10bbeff8b1d2f4cc324d35a13ef0910078988"
+       },
+       {
+        "claim_id": "PROJ-beta/c003",
+        "record_id": "PROJ-beta",
+        "section": "validation",
+        "statement_sha256": "5db1949e228a6e7c5896f74aedbf2bf074f47d5d0c671d9aaf4014bc68c7329d"
+       }
+      ],
+      "lock_version": 1,
+      "retired_claim_ids": []
+     }
+    }
+   ],
+   "name": "dropped id",
+   "problems": [
+    "PROJ-beta/c003: in lock at v1 but now neither locked nor retired"
+   ]
+  },
+  {
+   "current": {
+    "claims": [
+     {
+      "claim_id": "PROJ-alpha/c001",
+      "record_id": "PROJ-alpha",
+      "section": "personal_contributions",
+      "statement_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     {
+      "claim_id": "PROJ-alpha/c002",
+      "record_id": "PROJ-alpha",
+      "section": "personal_contributions",
+      "statement_sha256": "fffb9d0eefafcc9a0bc1b81ac80f47126d09d26143e005142e898f083394a8d2"
+     },
+     {
+      "claim_id": "PROJ-alpha/c003",
+      "record_id": "PROJ-alpha",
+      "section": "validation",
+      "statement_sha256": "b5659fb0b5610c1d3fd16c615ce2dd32c886e7dd256cdc22b3edb06319e3c035"
+     },
+     {
+      "claim_id": "PROJ-beta/c001",
+      "record_id": "PROJ-beta",
+      "section": "personal_contributions",
+      "statement_sha256": "426a23a472f1bd281198124d2f2d0eced3ee94a0e72bca9ac8cfb2995ad75ebc"
+     },
+     {
+      "claim_id": "PROJ-beta/c002",
+      "record_id": "PROJ-beta",
+      "section": "personal_contributions",
+      "statement_sha256": "661d4391b1c7d2bd8bf9a9be7de10bbeff8b1d2f4cc324d35a13ef0910078988"
+     },
+     {
+      "claim_id": "PROJ-beta/c003",
+      "record_id": "PROJ-beta",
+      "section": "validation",
+      "statement_sha256": "5db1949e228a6e7c5896f74aedbf2bf074f47d5d0c671d9aaf4014bc68c7329d"
+     }
+    ],
+    "lock_version": 1,
+    "retired_claim_ids": []
+   },
+   "historical": [
+    {
+     "label": "v1",
+     "lock": {
+      "claims": [
+       {
+        "claim_id": "PROJ-alpha/c001",
+        "record_id": "PROJ-alpha",
+        "section": "personal_contributions",
+        "statement_sha256": "3924ca4edf4d1539ef6f99b37493b076e24f48268aac337592168939833cfd0a"
+       },
+       {
+        "claim_id": "PROJ-alpha/c002",
+        "record_id": "PROJ-alpha",
+        "section": "personal_contributions",
+        "statement_sha256": "fffb9d0eefafcc9a0bc1b81ac80f47126d09d26143e005142e898f083394a8d2"
+       },
+       {
+        "claim_id": "PROJ-alpha/c003",
+        "record_id": "PROJ-alpha",
+        "section": "validation",
+        "statement_sha256": "b5659fb0b5610c1d3fd16c615ce2dd32c886e7dd256cdc22b3edb06319e3c035"
+       },
+       {
+        "claim_id": "PROJ-beta/c001",
+        "record_id": "PROJ-beta",
+        "section": "personal_contributions",
+        "statement_sha256": "426a23a472f1bd281198124d2f2d0eced3ee94a0e72bca9ac8cfb2995ad75ebc"
+       },
+       {
+        "claim_id": "PROJ-beta/c002",
+        "record_id": "PROJ-beta",
+        "section": "personal_contributions",
+        "statement_sha256": "661d4391b1c7d2bd8bf9a9be7de10bbeff8b1d2f4cc324d35a13ef0910078988"
+       },
+       {
+        "claim_id": "PROJ-beta/c003",
+        "record_id": "PROJ-beta",
+        "section": "validation",
+        "statement_sha256": "5db1949e228a6e7c5896f74aedbf2bf074f47d5d0c671d9aaf4014bc68c7329d"
+       }
+      ],
+      "lock_version": 1,
+      "retired_claim_ids": []
+     }
+    }
+   ],
+   "name": "refingerprinted",
+   "problems": [
+    "PROJ-alpha/c001: statement fingerprint changed since v1 (retire the ID and assign a new one)"
+   ]
+  },
+  {
+   "current": {
+    "claims": [
+     {
+      "claim_id": "PROJ-alpha/c001",
+      "record_id": "PROJ-alpha",
+      "section": "results",
+      "statement_sha256": "3924ca4edf4d1539ef6f99b37493b076e24f48268aac337592168939833cfd0a"
+     },
+     {
+      "claim_id": "PROJ-alpha/c002",
+      "record_id": "PROJ-alpha",
+      "section": "personal_contributions",
+      "statement_sha256": "fffb9d0eefafcc9a0bc1b81ac80f47126d09d26143e005142e898f083394a8d2"
+     },
+     {
+      "claim_id": "PROJ-alpha/c003",
+      "record_id": "PROJ-alpha",
+      "section": "validation",
+      "statement_sha256": "b5659fb0b5610c1d3fd16c615ce2dd32c886e7dd256cdc22b3edb06319e3c035"
+     },
+     {
+      "claim_id": "PROJ-beta/c001",
+      "record_id": "PROJ-beta",
+      "section": "personal_contributions",
+      "statement_sha256": "426a23a472f1bd281198124d2f2d0eced3ee94a0e72bca9ac8cfb2995ad75ebc"
+     },
+     {
+      "claim_id": "PROJ-beta/c002",
+      "record_id": "PROJ-beta",
+      "section": "personal_contributions",
+      "statement_sha256": "661d4391b1c7d2bd8bf9a9be7de10bbeff8b1d2f4cc324d35a13ef0910078988"
+     },
+     {
+      "claim_id": "PROJ-beta/c003",
+      "record_id": "PROJ-beta",
+      "section": "validation",
+      "statement_sha256": "5db1949e228a6e7c5896f74aedbf2bf074f47d5d0c671d9aaf4014bc68c7329d"
+     }
+    ],
+    "lock_version": 1,
+    "retired_claim_ids": []
+   },
+   "historical": [
+    {
+     "label": "v1",
+     "lock": {
+      "claims": [
+       {
+        "claim_id": "PROJ-alpha/c001",
+        "record_id": "PROJ-alpha",
+        "section": "personal_contributions",
+        "statement_sha256": "3924ca4edf4d1539ef6f99b37493b076e24f48268aac337592168939833cfd0a"
+       },
+       {
+        "claim_id": "PROJ-alpha/c002",
+        "record_id": "PROJ-alpha",
+        "section": "personal_contributions",
+        "statement_sha256": "fffb9d0eefafcc9a0bc1b81ac80f47126d09d26143e005142e898f083394a8d2"
+       },
+       {
+        "claim_id": "PROJ-alpha/c003",
+        "record_id": "PROJ-alpha",
+        "section": "validation",
+        "statement_sha256": "b5659fb0b5610c1d3fd16c615ce2dd32c886e7dd256cdc22b3edb06319e3c035"
+       },
+       {
+        "claim_id": "PROJ-beta/c001",
+        "record_id": "PROJ-beta",
+        "section": "personal_contributions",
+        "statement_sha256": "426a23a472f1bd281198124d2f2d0eced3ee94a0e72bca9ac8cfb2995ad75ebc"
+       },
+       {
+        "claim_id": "PROJ-beta/c002",
+        "record_id": "PROJ-beta",
+        "section": "personal_contributions",
+        "statement_sha256": "661d4391b1c7d2bd8bf9a9be7de10bbeff8b1d2f4cc324d35a13ef0910078988"
+       },
+       {
+        "claim_id": "PROJ-beta/c003",
+        "record_id": "PROJ-beta",
+        "section": "validation",
+        "statement_sha256": "5db1949e228a6e7c5896f74aedbf2bf074f47d5d0c671d9aaf4014bc68c7329d"
+       }
+      ],
+      "lock_version": 1,
+      "retired_claim_ids": []
+     }
+    }
+   ],
+   "name": "moved",
+   "problems": [
+    "PROJ-alpha/c001: locked at PROJ-alpha.personal_contributions in v1, now ('PROJ-alpha', 'results')"
+   ]
+  },
+  {
+   "current": {
+    "claims": [
+     {
+      "claim_id": "PROJ-alpha/c001",
+      "record_id": "PROJ-alpha",
+      "section": "personal_contributions",
+      "statement_sha256": "3924ca4edf4d1539ef6f99b37493b076e24f48268aac337592168939833cfd0a"
+     },
+     {
+      "claim_id": "PROJ-alpha/c002",
+      "record_id": "PROJ-alpha",
+      "section": "personal_contributions",
+      "statement_sha256": "fffb9d0eefafcc9a0bc1b81ac80f47126d09d26143e005142e898f083394a8d2"
+     },
+     {
+      "claim_id": "PROJ-alpha/c003",
+      "record_id": "PROJ-alpha",
+      "section": "validation",
+      "statement_sha256": "b5659fb0b5610c1d3fd16c615ce2dd32c886e7dd256cdc22b3edb06319e3c035"
+     },
+     {
+      "claim_id": "PROJ-beta/c001",
+      "record_id": "PROJ-beta",
+      "section": "personal_contributions",
+      "statement_sha256": "426a23a472f1bd281198124d2f2d0eced3ee94a0e72bca9ac8cfb2995ad75ebc"
+     },
+     {
+      "claim_id": "PROJ-beta/c002",
+      "record_id": "PROJ-beta",
+      "section": "personal_contributions",
+      "statement_sha256": "661d4391b1c7d2bd8bf9a9be7de10bbeff8b1d2f4cc324d35a13ef0910078988"
+     },
+     {
+      "claim_id": "PROJ-beta/c003",
+      "record_id": "PROJ-beta",
+      "section": "validation",
+      "statement_sha256": "5db1949e228a6e7c5896f74aedbf2bf074f47d5d0c671d9aaf4014bc68c7329d"
+     }
+    ],
+    "lock_version": 1,
+    "retired_claim_ids": []
+   },
+   "historical": [
+    {
+     "label": "v1",
+     "lock": {
+      "claims": [
+       {
+        "claim_id": "PROJ-alpha/c001",
+        "record_id": "PROJ-alpha",
+        "section": "personal_contributions",
+        "statement_sha256": "3924ca4edf4d1539ef6f99b37493b076e24f48268aac337592168939833cfd0a"
+       },
+       {
+        "claim_id": "PROJ-alpha/c002",
+        "record_id": "PROJ-alpha",
+        "section": "personal_contributions",
+        "statement_sha256": "fffb9d0eefafcc9a0bc1b81ac80f47126d09d26143e005142e898f083394a8d2"
+       },
+       {
+        "claim_id": "PROJ-alpha/c003",
+        "record_id": "PROJ-alpha",
+        "section": "validation",
+        "statement_sha256": "b5659fb0b5610c1d3fd16c615ce2dd32c886e7dd256cdc22b3edb06319e3c035"
+       },
+       {
+        "claim_id": "PROJ-beta/c001",
+        "record_id": "PROJ-beta",
+        "section": "personal_contributions",
+        "statement_sha256": "426a23a472f1bd281198124d2f2d0eced3ee94a0e72bca9ac8cfb2995ad75ebc"
+       },
+       {
+        "claim_id": "PROJ-beta/c002",
+        "record_id": "PROJ-beta",
+        "section": "personal_contributions",
+        "statement_sha256": "661d4391b1c7d2bd8bf9a9be7de10bbeff8b1d2f4cc324d35a13ef0910078988"
+       },
+       {
+        "claim_id": "PROJ-beta/c003",
+        "record_id": "PROJ-beta",
+        "section": "validation",
+        "statement_sha256": "5db1949e228a6e7c5896f74aedbf2bf074f47d5d0c671d9aaf4014bc68c7329d"
+       }
+      ],
+      "lock_version": 1,
+      "retired_claim_ids": [
+       "PROJ-alpha/c999"
+      ]
+     }
+    }
+   ],
+   "name": "unretired",
+   "problems": [
+    "PROJ-alpha/c999: retired at v1 but no longer retired"
+   ]
+  },
+  {
+   "current": {
+    "claims": [
+     {
+      "claim_id": "PROJ-alpha/c002",
+      "record_id": "PROJ-alpha",
+      "section": "personal_contributions",
+      "statement_sha256": "fffb9d0eefafcc9a0bc1b81ac80f47126d09d26143e005142e898f083394a8d2"
+     },
+     {
+      "claim_id": "PROJ-alpha/c003",
+      "record_id": "PROJ-alpha",
+      "section": "validation",
+      "statement_sha256": "b5659fb0b5610c1d3fd16c615ce2dd32c886e7dd256cdc22b3edb06319e3c035"
+     },
+     {
+      "claim_id": "PROJ-beta/c001",
+      "record_id": "PROJ-beta",
+      "section": "personal_contributions",
+      "statement_sha256": "426a23a472f1bd281198124d2f2d0eced3ee94a0e72bca9ac8cfb2995ad75ebc"
+     },
+     {
+      "claim_id": "PROJ-beta/c002",
+      "record_id": "PROJ-beta",
+      "section": "personal_contributions",
+      "statement_sha256": "661d4391b1c7d2bd8bf9a9be7de10bbeff8b1d2f4cc324d35a13ef0910078988"
+     },
+     {
+      "claim_id": "PROJ-beta/c003",
+      "record_id": "PROJ-beta",
+      "section": "validation",
+      "statement_sha256": "5db1949e228a6e7c5896f74aedbf2bf074f47d5d0c671d9aaf4014bc68c7329d"
+     }
+    ],
+    "lock_version": 1,
+    "retired_claim_ids": [
+     "PROJ-alpha/c001"
+    ]
+   },
+   "historical": [
+    {
+     "label": "v1",
+     "lock": {
+      "claims": [
+       {
+        "claim_id": "PROJ-alpha/c001",
+        "record_id": "PROJ-alpha",
+        "section": "personal_contributions",
+        "statement_sha256": "3924ca4edf4d1539ef6f99b37493b076e24f48268aac337592168939833cfd0a"
+       },
+       {
+        "claim_id": "PROJ-alpha/c002",
+        "record_id": "PROJ-alpha",
+        "section": "personal_contributions",
+        "statement_sha256": "fffb9d0eefafcc9a0bc1b81ac80f47126d09d26143e005142e898f083394a8d2"
+       },
+       {
+        "claim_id": "PROJ-alpha/c003",
+        "record_id": "PROJ-alpha",
+        "section": "validation",
+        "statement_sha256": "b5659fb0b5610c1d3fd16c615ce2dd32c886e7dd256cdc22b3edb06319e3c035"
+       },
+       {
+        "claim_id": "PROJ-beta/c001",
+        "record_id": "PROJ-beta",
+        "section": "personal_contributions",
+        "statement_sha256": "426a23a472f1bd281198124d2f2d0eced3ee94a0e72bca9ac8cfb2995ad75ebc"
+       },
+       {
+        "claim_id": "PROJ-beta/c002",
+        "record_id": "PROJ-beta",
+        "section": "personal_contributions",
+        "statement_sha256": "661d4391b1c7d2bd8bf9a9be7de10bbeff8b1d2f4cc324d35a13ef0910078988"
+       },
+       {
+        "claim_id": "PROJ-beta/c003",
+        "record_id": "PROJ-beta",
+        "section": "validation",
+        "statement_sha256": "5db1949e228a6e7c5896f74aedbf2bf074f47d5d0c671d9aaf4014bc68c7329d"
+       }
+      ],
+      "lock_version": 1,
+      "retired_claim_ids": []
+     }
+    }
+   ],
+   "name": "retired ok",
+   "problems": []
+  }
+ ],
+ "lock_cases": [
+  {
+   "lock": {
+    "claims": [
+     {
+      "claim_id": "PROJ-alpha/c001",
+      "record_id": "PROJ-alpha",
+      "section": "personal_contributions",
+      "statement_sha256": "3924ca4edf4d1539ef6f99b37493b076e24f48268aac337592168939833cfd0a"
+     },
+     {
+      "claim_id": "PROJ-alpha/c002",
+      "record_id": "PROJ-alpha",
+      "section": "personal_contributions",
+      "statement_sha256": "fffb9d0eefafcc9a0bc1b81ac80f47126d09d26143e005142e898f083394a8d2"
+     },
+     {
+      "claim_id": "PROJ-alpha/c003",
+      "record_id": "PROJ-alpha",
+      "section": "validation",
+      "statement_sha256": "b5659fb0b5610c1d3fd16c615ce2dd32c886e7dd256cdc22b3edb06319e3c035"
+     },
+     {
+      "claim_id": "PROJ-beta/c001",
+      "record_id": "PROJ-beta",
+      "section": "personal_contributions",
+      "statement_sha256": "426a23a472f1bd281198124d2f2d0eced3ee94a0e72bca9ac8cfb2995ad75ebc"
+     },
+     {
+      "claim_id": "PROJ-beta/c002",
+      "record_id": "PROJ-beta",
+      "section": "personal_contributions",
+      "statement_sha256": "661d4391b1c7d2bd8bf9a9be7de10bbeff8b1d2f4cc324d35a13ef0910078988"
+     },
+     {
+      "claim_id": "PROJ-beta/c003",
+      "record_id": "PROJ-beta",
+      "section": "validation",
+      "statement_sha256": "5db1949e228a6e7c5896f74aedbf2bf074f47d5d0c671d9aaf4014bc68c7329d"
+     }
+    ],
+    "lock_version": 1,
+    "retired_claim_ids": []
+   },
+   "name": "good",
+   "problems": [],
+   "records": {
+    "PROJ-alpha": {
+     "canonical_name": "Alpha",
+     "category": "project",
+     "confidentiality": "public",
+     "dates": {
+      "end": "2026-02-10",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Alpha",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-alpha/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "Synthetic contribution one for Alpha."
+      },
+      {
+       "claim_id": "PROJ-alpha/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Alpha."
+      }
+     ],
+     "record_id": "PROJ-alpha",
+     "results": [],
+     "scale": {
+      "commits": 12
+     },
+     "status": "completed-result-pending",
+     "validation": [
+      {
+       "claim_id": "PROJ-alpha/c003",
+       "evidence_confidence": "test-proven",
+       "statement": "Synthetic validation for Alpha."
+      }
+     ]
+    },
+    "PROJ-beta": {
+     "canonical_name": "Beta",
+     "category": "project",
+     "confidentiality": "public",
+     "dates": {
+      "end": "2026-02-10",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Beta",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-beta/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "Synthetic contribution one for Beta."
+      },
+      {
+       "claim_id": "PROJ-beta/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Beta."
+      }
+     ],
+     "record_id": "PROJ-beta",
+     "results": [],
+     "scale": {
+      "commits": 12
+     },
+     "status": "completed-result-pending",
+     "validation": [
+      {
+       "claim_id": "PROJ-beta/c003",
+       "evidence_confidence": "test-proven",
+       "statement": "Synthetic validation for Beta."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "lock": {
+    "claims": [
+     {
+      "claim_id": "PROJ-alpha/c001",
+      "record_id": "PROJ-alpha",
+      "section": "personal_contributions",
+      "statement_sha256": "fffb9d0eefafcc9a0bc1b81ac80f47126d09d26143e005142e898f083394a8d2"
+     },
+     {
+      "claim_id": "PROJ-alpha/c002",
+      "record_id": "PROJ-alpha",
+      "section": "personal_contributions",
+      "statement_sha256": "fffb9d0eefafcc9a0bc1b81ac80f47126d09d26143e005142e898f083394a8d2"
+     },
+     {
+      "claim_id": "PROJ-alpha/c003",
+      "record_id": "PROJ-alpha",
+      "section": "validation",
+      "statement_sha256": "b5659fb0b5610c1d3fd16c615ce2dd32c886e7dd256cdc22b3edb06319e3c035"
+     },
+     {
+      "claim_id": "PROJ-beta/c001",
+      "record_id": "PROJ-beta",
+      "section": "personal_contributions",
+      "statement_sha256": "426a23a472f1bd281198124d2f2d0eced3ee94a0e72bca9ac8cfb2995ad75ebc"
+     },
+     {
+      "claim_id": "PROJ-beta/c002",
+      "record_id": "PROJ-beta",
+      "section": "personal_contributions",
+      "statement_sha256": "661d4391b1c7d2bd8bf9a9be7de10bbeff8b1d2f4cc324d35a13ef0910078988"
+     },
+     {
+      "claim_id": "PROJ-beta/c003",
+      "record_id": "PROJ-beta",
+      "section": "validation",
+      "statement_sha256": "5db1949e228a6e7c5896f74aedbf2bf074f47d5d0c671d9aaf4014bc68c7329d"
+     }
+    ],
+    "lock_version": 1,
+    "retired_claim_ids": []
+   },
+   "name": "swapped fingerprint",
+   "problems": [
+    "PROJ-alpha/c001: statement differs from lock (a changed statement needs a new claim_id)"
+   ],
+   "records": {
+    "PROJ-alpha": {
+     "canonical_name": "Alpha",
+     "category": "project",
+     "confidentiality": "public",
+     "dates": {
+      "end": "2026-02-10",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Alpha",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-alpha/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "Synthetic contribution one for Alpha."
+      },
+      {
+       "claim_id": "PROJ-alpha/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Alpha."
+      }
+     ],
+     "record_id": "PROJ-alpha",
+     "results": [],
+     "scale": {
+      "commits": 12
+     },
+     "status": "completed-result-pending",
+     "validation": [
+      {
+       "claim_id": "PROJ-alpha/c003",
+       "evidence_confidence": "test-proven",
+       "statement": "Synthetic validation for Alpha."
+      }
+     ]
+    },
+    "PROJ-beta": {
+     "canonical_name": "Beta",
+     "category": "project",
+     "confidentiality": "public",
+     "dates": {
+      "end": "2026-02-10",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Beta",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-beta/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "Synthetic contribution one for Beta."
+      },
+      {
+       "claim_id": "PROJ-beta/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Beta."
+      }
+     ],
+     "record_id": "PROJ-beta",
+     "results": [],
+     "scale": {
+      "commits": 12
+     },
+     "status": "completed-result-pending",
+     "validation": [
+      {
+       "claim_id": "PROJ-beta/c003",
+       "evidence_confidence": "test-proven",
+       "statement": "Synthetic validation for Beta."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "lock": {
+    "claims": [
+     {
+      "claim_id": "PROJ-alpha/c001",
+      "record_id": "PROJ-alpha",
+      "section": "personal_contributions",
+      "statement_sha256": "3924ca4edf4d1539ef6f99b37493b076e24f48268aac337592168939833cfd0a"
+     },
+     {
+      "claim_id": "PROJ-alpha/c002",
+      "record_id": "PROJ-alpha",
+      "section": "personal_contributions",
+      "statement_sha256": "fffb9d0eefafcc9a0bc1b81ac80f47126d09d26143e005142e898f083394a8d2"
+     },
+     {
+      "claim_id": "PROJ-alpha/c003",
+      "record_id": "PROJ-alpha",
+      "section": "validation",
+      "statement_sha256": "b5659fb0b5610c1d3fd16c615ce2dd32c886e7dd256cdc22b3edb06319e3c035"
+     },
+     {
+      "claim_id": "PROJ-beta/c001",
+      "record_id": "PROJ-beta",
+      "section": "personal_contributions",
+      "statement_sha256": "426a23a472f1bd281198124d2f2d0eced3ee94a0e72bca9ac8cfb2995ad75ebc"
+     },
+     {
+      "claim_id": "PROJ-beta/c002",
+      "record_id": "PROJ-beta",
+      "section": "personal_contributions",
+      "statement_sha256": "661d4391b1c7d2bd8bf9a9be7de10bbeff8b1d2f4cc324d35a13ef0910078988"
+     },
+     {
+      "claim_id": "PROJ-beta/c003",
+      "record_id": "PROJ-beta",
+      "section": "validation",
+      "statement_sha256": "5db1949e228a6e7c5896f74aedbf2bf074f47d5d0c671d9aaf4014bc68c7329d"
+     }
+    ],
+    "lock_version": 1,
+    "retired_claim_ids": []
+   },
+   "name": "edited statement",
+   "problems": [
+    "PROJ-alpha/c001: statement differs from lock (a changed statement needs a new claim_id)"
+   ],
+   "records": {
+    "PROJ-alpha": {
+     "canonical_name": "Alpha",
+     "category": "project",
+     "confidentiality": "public",
+     "dates": {
+      "end": "2026-02-10",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Alpha",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-alpha/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "edited"
+      },
+      {
+       "claim_id": "PROJ-alpha/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Alpha."
+      }
+     ],
+     "record_id": "PROJ-alpha",
+     "results": [],
+     "scale": {
+      "commits": 12
+     },
+     "status": "completed-result-pending",
+     "validation": [
+      {
+       "claim_id": "PROJ-alpha/c003",
+       "evidence_confidence": "test-proven",
+       "statement": "Synthetic validation for Alpha."
+      }
+     ]
+    },
+    "PROJ-beta": {
+     "canonical_name": "Beta",
+     "category": "project",
+     "confidentiality": "public",
+     "dates": {
+      "end": "2026-02-10",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Beta",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-beta/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "Synthetic contribution one for Beta."
+      },
+      {
+       "claim_id": "PROJ-beta/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Beta."
+      }
+     ],
+     "record_id": "PROJ-beta",
+     "results": [],
+     "scale": {
+      "commits": 12
+     },
+     "status": "completed-result-pending",
+     "validation": [
+      {
+       "claim_id": "PROJ-beta/c003",
+       "evidence_confidence": "test-proven",
+       "statement": "Synthetic validation for Beta."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "lock": {
+    "claims": [
+     {
+      "claim_id": "PROJ-alpha/c001",
+      "record_id": "PROJ-alpha",
+      "section": "personal_contributions",
+      "statement_sha256": "3924ca4edf4d1539ef6f99b37493b076e24f48268aac337592168939833cfd0a"
+     },
+     {
+      "claim_id": "PROJ-alpha/c002",
+      "record_id": "PROJ-alpha",
+      "section": "personal_contributions",
+      "statement_sha256": "fffb9d0eefafcc9a0bc1b81ac80f47126d09d26143e005142e898f083394a8d2"
+     },
+     {
+      "claim_id": "PROJ-alpha/c003",
+      "record_id": "PROJ-alpha",
+      "section": "validation",
+      "statement_sha256": "b5659fb0b5610c1d3fd16c615ce2dd32c886e7dd256cdc22b3edb06319e3c035"
+     },
+     {
+      "claim_id": "PROJ-beta/c001",
+      "record_id": "PROJ-beta",
+      "section": "personal_contributions",
+      "statement_sha256": "426a23a472f1bd281198124d2f2d0eced3ee94a0e72bca9ac8cfb2995ad75ebc"
+     },
+     {
+      "claim_id": "PROJ-beta/c002",
+      "record_id": "PROJ-beta",
+      "section": "personal_contributions",
+      "statement_sha256": "661d4391b1c7d2bd8bf9a9be7de10bbeff8b1d2f4cc324d35a13ef0910078988"
+     },
+     {
+      "claim_id": "PROJ-beta/c003",
+      "record_id": "PROJ-beta",
+      "section": "validation",
+      "statement_sha256": "5db1949e228a6e7c5896f74aedbf2bf074f47d5d0c671d9aaf4014bc68c7329d"
+     }
+    ],
+    "lock_version": 1,
+    "retired_claim_ids": []
+   },
+   "name": "unlocked new id",
+   "problems": [
+    "PROJ-alpha/c050: not in identity lock"
+   ],
+   "records": {
+    "PROJ-alpha": {
+     "canonical_name": "Alpha",
+     "category": "project",
+     "confidentiality": "public",
+     "dates": {
+      "end": "2026-02-10",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Alpha",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-alpha/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "Synthetic contribution one for Alpha."
+      },
+      {
+       "claim_id": "PROJ-alpha/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Alpha."
+      }
+     ],
+     "record_id": "PROJ-alpha",
+     "results": [],
+     "scale": {
+      "commits": 12
+     },
+     "status": "completed-result-pending",
+     "validation": [
+      {
+       "claim_id": "PROJ-alpha/c003",
+       "evidence_confidence": "test-proven",
+       "statement": "Synthetic validation for Alpha."
+      },
+      {
+       "claim_id": "PROJ-alpha/c050",
+       "evidence_confidence": "commit-proven",
+       "statement": "new"
+      }
+     ]
+    },
+    "PROJ-beta": {
+     "canonical_name": "Beta",
+     "category": "project",
+     "confidentiality": "public",
+     "dates": {
+      "end": "2026-02-10",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Beta",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-beta/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "Synthetic contribution one for Beta."
+      },
+      {
+       "claim_id": "PROJ-beta/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Beta."
+      }
+     ],
+     "record_id": "PROJ-beta",
+     "results": [],
+     "scale": {
+      "commits": 12
+     },
+     "status": "completed-result-pending",
+     "validation": [
+      {
+       "claim_id": "PROJ-beta/c003",
+       "evidence_confidence": "test-proven",
+       "statement": "Synthetic validation for Beta."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "lock": {
+    "claims": [
+     {
+      "claim_id": "PROJ-alpha/c001",
+      "record_id": "PROJ-alpha",
+      "section": "personal_contributions",
+      "statement_sha256": "3924ca4edf4d1539ef6f99b37493b076e24f48268aac337592168939833cfd0a"
+     },
+     {
+      "claim_id": "PROJ-alpha/c002",
+      "record_id": "PROJ-alpha",
+      "section": "personal_contributions",
+      "statement_sha256": "fffb9d0eefafcc9a0bc1b81ac80f47126d09d26143e005142e898f083394a8d2"
+     },
+     {
+      "claim_id": "PROJ-alpha/c003",
+      "record_id": "PROJ-alpha",
+      "section": "validation",
+      "statement_sha256": "b5659fb0b5610c1d3fd16c615ce2dd32c886e7dd256cdc22b3edb06319e3c035"
+     },
+     {
+      "claim_id": "PROJ-beta/c001",
+      "record_id": "PROJ-beta",
+      "section": "personal_contributions",
+      "statement_sha256": "426a23a472f1bd281198124d2f2d0eced3ee94a0e72bca9ac8cfb2995ad75ebc"
+     },
+     {
+      "claim_id": "PROJ-beta/c002",
+      "record_id": "PROJ-beta",
+      "section": "personal_contributions",
+      "statement_sha256": "661d4391b1c7d2bd8bf9a9be7de10bbeff8b1d2f4cc324d35a13ef0910078988"
+     },
+     {
+      "claim_id": "PROJ-beta/c003",
+      "record_id": "PROJ-beta",
+      "section": "validation",
+      "statement_sha256": "5db1949e228a6e7c5896f74aedbf2bf074f47d5d0c671d9aaf4014bc68c7329d"
+     }
+    ],
+    "lock_version": 1,
+    "retired_claim_ids": []
+   },
+   "name": "removed claim",
+   "problems": [
+    "PROJ-alpha/c003: locked but missing from records (retire it instead)"
+   ],
+   "records": {
+    "PROJ-alpha": {
+     "canonical_name": "Alpha",
+     "category": "project",
+     "confidentiality": "public",
+     "dates": {
+      "end": "2026-02-10",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Alpha",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-alpha/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "Synthetic contribution one for Alpha."
+      },
+      {
+       "claim_id": "PROJ-alpha/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Alpha."
+      }
+     ],
+     "record_id": "PROJ-alpha",
+     "results": [],
+     "scale": {
+      "commits": 12
+     },
+     "status": "completed-result-pending",
+     "validation": []
+    },
+    "PROJ-beta": {
+     "canonical_name": "Beta",
+     "category": "project",
+     "confidentiality": "public",
+     "dates": {
+      "end": "2026-02-10",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Beta",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-beta/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "Synthetic contribution one for Beta."
+      },
+      {
+       "claim_id": "PROJ-beta/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Beta."
+      }
+     ],
+     "record_id": "PROJ-beta",
+     "results": [],
+     "scale": {
+      "commits": 12
+     },
+     "status": "completed-result-pending",
+     "validation": [
+      {
+       "claim_id": "PROJ-beta/c003",
+       "evidence_confidence": "test-proven",
+       "statement": "Synthetic validation for Beta."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "lock": {
+    "claims": [
+     {
+      "claim_id": "PROJ-alpha/c001",
+      "record_id": "PROJ-alpha",
+      "section": "personal_contributions",
+      "statement_sha256": "3924ca4edf4d1539ef6f99b37493b076e24f48268aac337592168939833cfd0a"
+     },
+     {
+      "claim_id": "PROJ-alpha/c002",
+      "record_id": "PROJ-alpha",
+      "section": "personal_contributions",
+      "statement_sha256": "fffb9d0eefafcc9a0bc1b81ac80f47126d09d26143e005142e898f083394a8d2"
+     },
+     {
+      "claim_id": "PROJ-alpha/c003",
+      "record_id": "PROJ-alpha",
+      "section": "validation",
+      "statement_sha256": "b5659fb0b5610c1d3fd16c615ce2dd32c886e7dd256cdc22b3edb06319e3c035"
+     },
+     {
+      "claim_id": "PROJ-beta/c001",
+      "record_id": "PROJ-beta",
+      "section": "personal_contributions",
+      "statement_sha256": "426a23a472f1bd281198124d2f2d0eced3ee94a0e72bca9ac8cfb2995ad75ebc"
+     },
+     {
+      "claim_id": "PROJ-beta/c002",
+      "record_id": "PROJ-beta",
+      "section": "personal_contributions",
+      "statement_sha256": "661d4391b1c7d2bd8bf9a9be7de10bbeff8b1d2f4cc324d35a13ef0910078988"
+     },
+     {
+      "claim_id": "PROJ-beta/c003",
+      "record_id": "PROJ-beta",
+      "section": "validation",
+      "statement_sha256": "5db1949e228a6e7c5896f74aedbf2bf074f47d5d0c671d9aaf4014bc68c7329d"
+     }
+    ],
+    "lock_version": 1,
+    "retired_claim_ids": [
+     "PROJ-alpha/c001"
+    ]
+   },
+   "name": "retired id reused",
+   "problems": [
+    "PROJ-alpha/c001: both locked and retired",
+    "PROJ-alpha/c001: retired ID reused"
+   ],
+   "records": {
+    "PROJ-alpha": {
+     "canonical_name": "Alpha",
+     "category": "project",
+     "confidentiality": "public",
+     "dates": {
+      "end": "2026-02-10",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Alpha",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-alpha/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "Synthetic contribution one for Alpha."
+      },
+      {
+       "claim_id": "PROJ-alpha/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Alpha."
+      }
+     ],
+     "record_id": "PROJ-alpha",
+     "results": [],
+     "scale": {
+      "commits": 12
+     },
+     "status": "completed-result-pending",
+     "validation": [
+      {
+       "claim_id": "PROJ-alpha/c003",
+       "evidence_confidence": "test-proven",
+       "statement": "Synthetic validation for Alpha."
+      }
+     ]
+    },
+    "PROJ-beta": {
+     "canonical_name": "Beta",
+     "category": "project",
+     "confidentiality": "public",
+     "dates": {
+      "end": "2026-02-10",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Beta",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-beta/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "Synthetic contribution one for Beta."
+      },
+      {
+       "claim_id": "PROJ-beta/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Beta."
+      }
+     ],
+     "record_id": "PROJ-beta",
+     "results": [],
+     "scale": {
+      "commits": 12
+     },
+     "status": "completed-result-pending",
+     "validation": [
+      {
+       "claim_id": "PROJ-beta/c003",
+       "evidence_confidence": "test-proven",
+       "statement": "Synthetic validation for Beta."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "lock": {
+    "claims": [
+     {
+      "claim_id": "PROJ-alpha/c001",
+      "record_id": "PROJ-alpha",
+      "section": "personal_contributions",
+      "statement_sha256": "3924ca4edf4d1539ef6f99b37493b076e24f48268aac337592168939833cfd0a"
+     },
+     {
+      "claim_id": "PROJ-alpha/c002",
+      "record_id": "PROJ-alpha",
+      "section": "personal_contributions",
+      "statement_sha256": "fffb9d0eefafcc9a0bc1b81ac80f47126d09d26143e005142e898f083394a8d2"
+     },
+     {
+      "claim_id": "PROJ-alpha/c003",
+      "record_id": "PROJ-alpha",
+      "section": "validation",
+      "statement_sha256": "b5659fb0b5610c1d3fd16c615ce2dd32c886e7dd256cdc22b3edb06319e3c035"
+     },
+     {
+      "claim_id": "PROJ-beta/c001",
+      "record_id": "PROJ-beta",
+      "section": "personal_contributions",
+      "statement_sha256": "426a23a472f1bd281198124d2f2d0eced3ee94a0e72bca9ac8cfb2995ad75ebc"
+     },
+     {
+      "claim_id": "PROJ-beta/c002",
+      "record_id": "PROJ-beta",
+      "section": "personal_contributions",
+      "statement_sha256": "661d4391b1c7d2bd8bf9a9be7de10bbeff8b1d2f4cc324d35a13ef0910078988"
+     },
+     {
+      "claim_id": "PROJ-beta/c003",
+      "record_id": "PROJ-beta",
+      "section": "validation",
+      "statement_sha256": "5db1949e228a6e7c5896f74aedbf2bf074f47d5d0c671d9aaf4014bc68c7329d"
+     }
+    ],
+    "lock_version": 1,
+    "retired_claim_ids": []
+   },
+   "name": "moved section",
+   "problems": [
+    "PROJ-alpha/c003: moved to PROJ-alpha.results (locked PROJ-alpha.validation)"
+   ],
+   "records": {
+    "PROJ-alpha": {
+     "canonical_name": "Alpha",
+     "category": "project",
+     "confidentiality": "public",
+     "dates": {
+      "end": "2026-02-10",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Alpha",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-alpha/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "Synthetic contribution one for Alpha."
+      },
+      {
+       "claim_id": "PROJ-alpha/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Alpha."
+      }
+     ],
+     "record_id": "PROJ-alpha",
+     "results": [
+      {
+       "claim_id": "PROJ-alpha/c003",
+       "evidence_confidence": "test-proven",
+       "statement": "Synthetic validation for Alpha."
+      }
+     ],
+     "scale": {
+      "commits": 12
+     },
+     "status": "completed-result-pending",
+     "validation": []
+    },
+    "PROJ-beta": {
+     "canonical_name": "Beta",
+     "category": "project",
+     "confidentiality": "public",
+     "dates": {
+      "end": "2026-02-10",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Beta",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-beta/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "Synthetic contribution one for Beta."
+      },
+      {
+       "claim_id": "PROJ-beta/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Beta."
+      }
+     ],
+     "record_id": "PROJ-beta",
+     "results": [],
+     "scale": {
+      "commits": 12
+     },
+     "status": "completed-result-pending",
+     "validation": [
+      {
+       "claim_id": "PROJ-beta/c003",
+       "evidence_confidence": "test-proven",
+       "statement": "Synthetic validation for Beta."
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "reference_revision": "5c1f2c71f4f57a132ce308741ce9ef786e39e4c6",
+ "registry_cases": [
+  {
+   "name": "good",
+   "problems": [],
+   "records": {
+    "PROJ-alpha": {
+     "canonical_name": "Alpha",
+     "category": "project",
+     "confidentiality": "public",
+     "dates": {
+      "end": "2026-02-10",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Alpha",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-alpha/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "Synthetic contribution one for Alpha."
+      },
+      {
+       "claim_id": "PROJ-alpha/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Alpha."
+      }
+     ],
+     "record_id": "PROJ-alpha",
+     "results": [],
+     "scale": {
+      "commits": 12
+     },
+     "status": "completed-result-pending",
+     "validation": [
+      {
+       "claim_id": "PROJ-alpha/c003",
+       "evidence_confidence": "test-proven",
+       "statement": "Synthetic validation for Alpha."
+      }
+     ]
+    },
+    "PROJ-beta": {
+     "canonical_name": "Beta",
+     "category": "project",
+     "confidentiality": "public",
+     "dates": {
+      "end": "2026-02-10",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Beta",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-beta/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "Synthetic contribution one for Beta."
+      },
+      {
+       "claim_id": "PROJ-beta/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Beta."
+      }
+     ],
+     "record_id": "PROJ-beta",
+     "results": [],
+     "scale": {
+      "commits": 12
+     },
+     "status": "completed-result-pending",
+     "validation": [
+      {
+       "claim_id": "PROJ-beta/c003",
+       "evidence_confidence": "test-proven",
+       "statement": "Synthetic validation for Beta."
+      }
+     ]
+    }
+   },
+   "registry": {
+    "bullets": [
+     {
+      "approval_evidence": {
+       "kind": "user-message",
+       "recorded_by": "user",
+       "reference": "synthetic 2026-12-01"
+      },
+      "approval_id": "APR-0001",
+      "approved_on": "2026-12-01",
+      "authorship": "user-written",
+      "kind": "project_bullet",
+      "record_id": "PROJ-alpha",
+      "source_claims": [
+       {
+        "claim_id": "PROJ-alpha/c001",
+        "statement_sha256": "3924ca4edf4d1539ef6f99b37493b076e24f48268aac337592168939833cfd0a"
+       },
+       {
+        "claim_id": "PROJ-alpha/c002",
+        "statement_sha256": "fffb9d0eefafcc9a0bc1b81ac80f47126d09d26143e005142e898f083394a8d2"
+       }
+      ],
+      "source_fields": [
+       {
+        "path": "ownership_boundary",
+        "value_sha256": "0231c7ad81ab1a80e43476b4ff8fa4721b063840758bc37f34d1cf8af88cb2bc"
+       },
+       {
+        "path": "status",
+        "value_sha256": "64a35df043b5f94815d6632d12342dfc1597563a977df386a7cb5dbb8204efc6"
+       },
+       {
+        "path": "maturity",
+        "value_sha256": "216b3be9a33a8a29b834a531c25530d046037e1fdb96f306fb27b8ab7067104f"
+       },
+       {
+        "path": "impact.externally_demonstrated",
+        "value_sha256": "f31334156d7e5209dfc90f4f42f19e829fa93f75741665019395b045576b09a5"
+       },
+       {
+        "path": "scale.commits",
+        "value_sha256": "44d15d0c59bc9e7a48560f2e1e322c62982b88507be53578294452a2d590cbc0"
+       }
+      ],
+      "status": "approved",
+      "text": "Supported a synthetic build; did not lead it.",
+      "text_sha256": "1d4e964e9cb03ae30d72c5466873f2e3b129d54b360b3de4cf3761e9c8fdb384"
+     }
+    ],
+    "entry_labels": [
+     {
+      "approval_evidence": {
+       "kind": "user-message",
+       "recorded_by": "user",
+       "reference": "synthetic 2026-12-01"
+      },
+      "approval_id": "APR-0002",
+      "approved_on": "2026-12-01",
+      "as_of": "2026-12-01",
+      "date_basis": "engagement-period",
+      "dates": {
+       "end": "2026-02",
+       "start": "2026-01"
+      },
+      "organization": "Synthetic Org Alpha",
+      "record_id": "PROJ-alpha",
+      "section": "projects",
+      "source_fields": [
+       {
+        "path": "category",
+        "value_sha256": "237761126f08cb64a1b3c1cec997c421ca10c4dedbda4647b6dbf5792478e6e1"
+       },
+       {
+        "path": "organization",
+        "value_sha256": "902a0b305ea79b74dcc63244b32e8181ef28d87a6d6eb55db7601b9c6d0bee89"
+       },
+       {
+        "path": "dates",
+        "value_sha256": "bdc6e200c6db330f40d927181a7c350bbf1051d71cd3a017012bbd44f07683e7"
+       }
+      ],
+      "status": "approved",
+      "title": "Synthetic Project Lead"
+     }
+    ],
+    "registry_version": 1
+   },
+   "schema_valid": true
+  },
+  {
+   "name": "text hash mismatch",
+   "problems": [
+    "APR-0001: text_sha256 does not match text"
+   ],
+   "records": {
+    "PROJ-alpha": {
+     "canonical_name": "Alpha",
+     "category": "project",
+     "confidentiality": "public",
+     "dates": {
+      "end": "2026-02-10",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Alpha",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-alpha/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "Synthetic contribution one for Alpha."
+      },
+      {
+       "claim_id": "PROJ-alpha/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Alpha."
+      }
+     ],
+     "record_id": "PROJ-alpha",
+     "results": [],
+     "scale": {
+      "commits": 12
+     },
+     "status": "completed-result-pending",
+     "validation": [
+      {
+       "claim_id": "PROJ-alpha/c003",
+       "evidence_confidence": "test-proven",
+       "statement": "Synthetic validation for Alpha."
+      }
+     ]
+    },
+    "PROJ-beta": {
+     "canonical_name": "Beta",
+     "category": "project",
+     "confidentiality": "public",
+     "dates": {
+      "end": "2026-02-10",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Beta",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-beta/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "Synthetic contribution one for Beta."
+      },
+      {
+       "claim_id": "PROJ-beta/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Beta."
+      }
+     ],
+     "record_id": "PROJ-beta",
+     "results": [],
+     "scale": {
+      "commits": 12
+     },
+     "status": "completed-result-pending",
+     "validation": [
+      {
+       "claim_id": "PROJ-beta/c003",
+       "evidence_confidence": "test-proven",
+       "statement": "Synthetic validation for Beta."
+      }
+     ]
+    }
+   },
+   "registry": {
+    "bullets": [
+     {
+      "approval_evidence": {
+       "kind": "user-message",
+       "recorded_by": "user",
+       "reference": "synthetic 2026-12-01"
+      },
+      "approval_id": "APR-0001",
+      "approved_on": "2026-12-01",
+      "authorship": "user-written",
+      "kind": "project_bullet",
+      "record_id": "PROJ-alpha",
+      "source_claims": [
+       {
+        "claim_id": "PROJ-alpha/c001",
+        "statement_sha256": "3924ca4edf4d1539ef6f99b37493b076e24f48268aac337592168939833cfd0a"
+       },
+       {
+        "claim_id": "PROJ-alpha/c002",
+        "statement_sha256": "fffb9d0eefafcc9a0bc1b81ac80f47126d09d26143e005142e898f083394a8d2"
+       }
+      ],
+      "source_fields": [
+       {
+        "path": "ownership_boundary",
+        "value_sha256": "0231c7ad81ab1a80e43476b4ff8fa4721b063840758bc37f34d1cf8af88cb2bc"
+       },
+       {
+        "path": "status",
+        "value_sha256": "64a35df043b5f94815d6632d12342dfc1597563a977df386a7cb5dbb8204efc6"
+       },
+       {
+        "path": "maturity",
+        "value_sha256": "216b3be9a33a8a29b834a531c25530d046037e1fdb96f306fb27b8ab7067104f"
+       },
+       {
+        "path": "impact.externally_demonstrated",
+        "value_sha256": "f31334156d7e5209dfc90f4f42f19e829fa93f75741665019395b045576b09a5"
+       },
+       {
+        "path": "scale.commits",
+        "value_sha256": "44d15d0c59bc9e7a48560f2e1e322c62982b88507be53578294452a2d590cbc0"
+       }
+      ],
+      "status": "approved",
+      "text": "Supported a synthetic build; did not lead it. extra",
+      "text_sha256": "1d4e964e9cb03ae30d72c5466873f2e3b129d54b360b3de4cf3761e9c8fdb384"
+     }
+    ],
+    "entry_labels": [
+     {
+      "approval_evidence": {
+       "kind": "user-message",
+       "recorded_by": "user",
+       "reference": "synthetic 2026-12-01"
+      },
+      "approval_id": "APR-0002",
+      "approved_on": "2026-12-01",
+      "as_of": "2026-12-01",
+      "date_basis": "engagement-period",
+      "dates": {
+       "end": "2026-02",
+       "start": "2026-01"
+      },
+      "organization": "Synthetic Org Alpha",
+      "record_id": "PROJ-alpha",
+      "section": "projects",
+      "source_fields": [
+       {
+        "path": "category",
+        "value_sha256": "237761126f08cb64a1b3c1cec997c421ca10c4dedbda4647b6dbf5792478e6e1"
+       },
+       {
+        "path": "organization",
+        "value_sha256": "902a0b305ea79b74dcc63244b32e8181ef28d87a6d6eb55db7601b9c6d0bee89"
+       },
+       {
+        "path": "dates",
+        "value_sha256": "bdc6e200c6db330f40d927181a7c350bbf1051d71cd3a017012bbd44f07683e7"
+       }
+      ],
+      "status": "approved",
+      "title": "Synthetic Project Lead"
+     }
+    ],
+    "registry_version": 1
+   },
+   "schema_valid": true
+  },
+  {
+   "name": "unknown claim",
+   "problems": [
+    "APR-0001: unknown claim_id PROJ-alpha/c099"
+   ],
+   "records": {
+    "PROJ-alpha": {
+     "canonical_name": "Alpha",
+     "category": "project",
+     "confidentiality": "public",
+     "dates": {
+      "end": "2026-02-10",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Alpha",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-alpha/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "Synthetic contribution one for Alpha."
+      },
+      {
+       "claim_id": "PROJ-alpha/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Alpha."
+      }
+     ],
+     "record_id": "PROJ-alpha",
+     "results": [],
+     "scale": {
+      "commits": 12
+     },
+     "status": "completed-result-pending",
+     "validation": [
+      {
+       "claim_id": "PROJ-alpha/c003",
+       "evidence_confidence": "test-proven",
+       "statement": "Synthetic validation for Alpha."
+      }
+     ]
+    },
+    "PROJ-beta": {
+     "canonical_name": "Beta",
+     "category": "project",
+     "confidentiality": "public",
+     "dates": {
+      "end": "2026-02-10",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Beta",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-beta/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "Synthetic contribution one for Beta."
+      },
+      {
+       "claim_id": "PROJ-beta/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Beta."
+      }
+     ],
+     "record_id": "PROJ-beta",
+     "results": [],
+     "scale": {
+      "commits": 12
+     },
+     "status": "completed-result-pending",
+     "validation": [
+      {
+       "claim_id": "PROJ-beta/c003",
+       "evidence_confidence": "test-proven",
+       "statement": "Synthetic validation for Beta."
+      }
+     ]
+    }
+   },
+   "registry": {
+    "bullets": [
+     {
+      "approval_evidence": {
+       "kind": "user-message",
+       "recorded_by": "user",
+       "reference": "synthetic 2026-12-01"
+      },
+      "approval_id": "APR-0001",
+      "approved_on": "2026-12-01",
+      "authorship": "user-written",
+      "kind": "project_bullet",
+      "record_id": "PROJ-alpha",
+      "source_claims": [
+       {
+        "claim_id": "PROJ-alpha/c099",
+        "statement_sha256": "3924ca4edf4d1539ef6f99b37493b076e24f48268aac337592168939833cfd0a"
+       },
+       {
+        "claim_id": "PROJ-alpha/c002",
+        "statement_sha256": "fffb9d0eefafcc9a0bc1b81ac80f47126d09d26143e005142e898f083394a8d2"
+       }
+      ],
+      "source_fields": [
+       {
+        "path": "ownership_boundary",
+        "value_sha256": "0231c7ad81ab1a80e43476b4ff8fa4721b063840758bc37f34d1cf8af88cb2bc"
+       },
+       {
+        "path": "status",
+        "value_sha256": "64a35df043b5f94815d6632d12342dfc1597563a977df386a7cb5dbb8204efc6"
+       },
+       {
+        "path": "maturity",
+        "value_sha256": "216b3be9a33a8a29b834a531c25530d046037e1fdb96f306fb27b8ab7067104f"
+       },
+       {
+        "path": "impact.externally_demonstrated",
+        "value_sha256": "f31334156d7e5209dfc90f4f42f19e829fa93f75741665019395b045576b09a5"
+       },
+       {
+        "path": "scale.commits",
+        "value_sha256": "44d15d0c59bc9e7a48560f2e1e322c62982b88507be53578294452a2d590cbc0"
+       }
+      ],
+      "status": "approved",
+      "text": "Supported a synthetic build; did not lead it.",
+      "text_sha256": "1d4e964e9cb03ae30d72c5466873f2e3b129d54b360b3de4cf3761e9c8fdb384"
+     }
+    ],
+    "entry_labels": [
+     {
+      "approval_evidence": {
+       "kind": "user-message",
+       "recorded_by": "user",
+       "reference": "synthetic 2026-12-01"
+      },
+      "approval_id": "APR-0002",
+      "approved_on": "2026-12-01",
+      "as_of": "2026-12-01",
+      "date_basis": "engagement-period",
+      "dates": {
+       "end": "2026-02",
+       "start": "2026-01"
+      },
+      "organization": "Synthetic Org Alpha",
+      "record_id": "PROJ-alpha",
+      "section": "projects",
+      "source_fields": [
+       {
+        "path": "category",
+        "value_sha256": "237761126f08cb64a1b3c1cec997c421ca10c4dedbda4647b6dbf5792478e6e1"
+       },
+       {
+        "path": "organization",
+        "value_sha256": "902a0b305ea79b74dcc63244b32e8181ef28d87a6d6eb55db7601b9c6d0bee89"
+       },
+       {
+        "path": "dates",
+        "value_sha256": "bdc6e200c6db330f40d927181a7c350bbf1051d71cd3a017012bbd44f07683e7"
+       }
+      ],
+      "status": "approved",
+      "title": "Synthetic Project Lead"
+     }
+    ],
+    "registry_version": 1
+   },
+   "schema_valid": true
+  },
+  {
+   "name": "cross-record claim",
+   "problems": [
+    "APR-0001: PROJ-beta/c001 belongs to PROJ-beta, not PROJ-alpha",
+    "APR-0001: PROJ-beta/c001 statement changed since approval (stale)"
+   ],
+   "records": {
+    "PROJ-alpha": {
+     "canonical_name": "Alpha",
+     "category": "project",
+     "confidentiality": "public",
+     "dates": {
+      "end": "2026-02-10",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Alpha",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-alpha/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "Synthetic contribution one for Alpha."
+      },
+      {
+       "claim_id": "PROJ-alpha/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Alpha."
+      }
+     ],
+     "record_id": "PROJ-alpha",
+     "results": [],
+     "scale": {
+      "commits": 12
+     },
+     "status": "completed-result-pending",
+     "validation": [
+      {
+       "claim_id": "PROJ-alpha/c003",
+       "evidence_confidence": "test-proven",
+       "statement": "Synthetic validation for Alpha."
+      }
+     ]
+    },
+    "PROJ-beta": {
+     "canonical_name": "Beta",
+     "category": "project",
+     "confidentiality": "public",
+     "dates": {
+      "end": "2026-02-10",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Beta",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-beta/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "Synthetic contribution one for Beta."
+      },
+      {
+       "claim_id": "PROJ-beta/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Beta."
+      }
+     ],
+     "record_id": "PROJ-beta",
+     "results": [],
+     "scale": {
+      "commits": 12
+     },
+     "status": "completed-result-pending",
+     "validation": [
+      {
+       "claim_id": "PROJ-beta/c003",
+       "evidence_confidence": "test-proven",
+       "statement": "Synthetic validation for Beta."
+      }
+     ]
+    }
+   },
+   "registry": {
+    "bullets": [
+     {
+      "approval_evidence": {
+       "kind": "user-message",
+       "recorded_by": "user",
+       "reference": "synthetic 2026-12-01"
+      },
+      "approval_id": "APR-0001",
+      "approved_on": "2026-12-01",
+      "authorship": "user-written",
+      "kind": "project_bullet",
+      "record_id": "PROJ-alpha",
+      "source_claims": [
+       {
+        "claim_id": "PROJ-beta/c001",
+        "statement_sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+       },
+       {
+        "claim_id": "PROJ-alpha/c002",
+        "statement_sha256": "fffb9d0eefafcc9a0bc1b81ac80f47126d09d26143e005142e898f083394a8d2"
+       }
+      ],
+      "source_fields": [
+       {
+        "path": "ownership_boundary",
+        "value_sha256": "0231c7ad81ab1a80e43476b4ff8fa4721b063840758bc37f34d1cf8af88cb2bc"
+       },
+       {
+        "path": "status",
+        "value_sha256": "64a35df043b5f94815d6632d12342dfc1597563a977df386a7cb5dbb8204efc6"
+       },
+       {
+        "path": "maturity",
+        "value_sha256": "216b3be9a33a8a29b834a531c25530d046037e1fdb96f306fb27b8ab7067104f"
+       },
+       {
+        "path": "impact.externally_demonstrated",
+        "value_sha256": "f31334156d7e5209dfc90f4f42f19e829fa93f75741665019395b045576b09a5"
+       },
+       {
+        "path": "scale.commits",
+        "value_sha256": "44d15d0c59bc9e7a48560f2e1e322c62982b88507be53578294452a2d590cbc0"
+       }
+      ],
+      "status": "approved",
+      "text": "Supported a synthetic build; did not lead it.",
+      "text_sha256": "1d4e964e9cb03ae30d72c5466873f2e3b129d54b360b3de4cf3761e9c8fdb384"
+     }
+    ],
+    "entry_labels": [
+     {
+      "approval_evidence": {
+       "kind": "user-message",
+       "recorded_by": "user",
+       "reference": "synthetic 2026-12-01"
+      },
+      "approval_id": "APR-0002",
+      "approved_on": "2026-12-01",
+      "as_of": "2026-12-01",
+      "date_basis": "engagement-period",
+      "dates": {
+       "end": "2026-02",
+       "start": "2026-01"
+      },
+      "organization": "Synthetic Org Alpha",
+      "record_id": "PROJ-alpha",
+      "section": "projects",
+      "source_fields": [
+       {
+        "path": "category",
+        "value_sha256": "237761126f08cb64a1b3c1cec997c421ca10c4dedbda4647b6dbf5792478e6e1"
+       },
+       {
+        "path": "organization",
+        "value_sha256": "902a0b305ea79b74dcc63244b32e8181ef28d87a6d6eb55db7601b9c6d0bee89"
+       },
+       {
+        "path": "dates",
+        "value_sha256": "bdc6e200c6db330f40d927181a7c350bbf1051d71cd3a017012bbd44f07683e7"
+       }
+      ],
+      "status": "approved",
+      "title": "Synthetic Project Lead"
+     }
+    ],
+    "registry_version": 1
+   },
+   "schema_valid": true
+  },
+  {
+   "name": "stale statement",
+   "problems": [
+    "APR-0001: PROJ-alpha/c001 statement changed since approval (stale)"
+   ],
+   "records": {
+    "PROJ-alpha": {
+     "canonical_name": "Alpha",
+     "category": "project",
+     "confidentiality": "public",
+     "dates": {
+      "end": "2026-02-10",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Alpha",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-alpha/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "changed"
+      },
+      {
+       "claim_id": "PROJ-alpha/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Alpha."
+      }
+     ],
+     "record_id": "PROJ-alpha",
+     "results": [],
+     "scale": {
+      "commits": 12
+     },
+     "status": "completed-result-pending",
+     "validation": [
+      {
+       "claim_id": "PROJ-alpha/c003",
+       "evidence_confidence": "test-proven",
+       "statement": "Synthetic validation for Alpha."
+      }
+     ]
+    },
+    "PROJ-beta": {
+     "canonical_name": "Beta",
+     "category": "project",
+     "confidentiality": "public",
+     "dates": {
+      "end": "2026-02-10",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Beta",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-beta/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "Synthetic contribution one for Beta."
+      },
+      {
+       "claim_id": "PROJ-beta/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Beta."
+      }
+     ],
+     "record_id": "PROJ-beta",
+     "results": [],
+     "scale": {
+      "commits": 12
+     },
+     "status": "completed-result-pending",
+     "validation": [
+      {
+       "claim_id": "PROJ-beta/c003",
+       "evidence_confidence": "test-proven",
+       "statement": "Synthetic validation for Beta."
+      }
+     ]
+    }
+   },
+   "registry": {
+    "bullets": [
+     {
+      "approval_evidence": {
+       "kind": "user-message",
+       "recorded_by": "user",
+       "reference": "synthetic 2026-12-01"
+      },
+      "approval_id": "APR-0001",
+      "approved_on": "2026-12-01",
+      "authorship": "user-written",
+      "kind": "project_bullet",
+      "record_id": "PROJ-alpha",
+      "source_claims": [
+       {
+        "claim_id": "PROJ-alpha/c001",
+        "statement_sha256": "3924ca4edf4d1539ef6f99b37493b076e24f48268aac337592168939833cfd0a"
+       },
+       {
+        "claim_id": "PROJ-alpha/c002",
+        "statement_sha256": "fffb9d0eefafcc9a0bc1b81ac80f47126d09d26143e005142e898f083394a8d2"
+       }
+      ],
+      "source_fields": [
+       {
+        "path": "ownership_boundary",
+        "value_sha256": "0231c7ad81ab1a80e43476b4ff8fa4721b063840758bc37f34d1cf8af88cb2bc"
+       },
+       {
+        "path": "status",
+        "value_sha256": "64a35df043b5f94815d6632d12342dfc1597563a977df386a7cb5dbb8204efc6"
+       },
+       {
+        "path": "maturity",
+        "value_sha256": "216b3be9a33a8a29b834a531c25530d046037e1fdb96f306fb27b8ab7067104f"
+       },
+       {
+        "path": "impact.externally_demonstrated",
+        "value_sha256": "f31334156d7e5209dfc90f4f42f19e829fa93f75741665019395b045576b09a5"
+       },
+       {
+        "path": "scale.commits",
+        "value_sha256": "44d15d0c59bc9e7a48560f2e1e322c62982b88507be53578294452a2d590cbc0"
+       }
+      ],
+      "status": "approved",
+      "text": "Supported a synthetic build; did not lead it.",
+      "text_sha256": "1d4e964e9cb03ae30d72c5466873f2e3b129d54b360b3de4cf3761e9c8fdb384"
+     }
+    ],
+    "entry_labels": [
+     {
+      "approval_evidence": {
+       "kind": "user-message",
+       "recorded_by": "user",
+       "reference": "synthetic 2026-12-01"
+      },
+      "approval_id": "APR-0002",
+      "approved_on": "2026-12-01",
+      "as_of": "2026-12-01",
+      "date_basis": "engagement-period",
+      "dates": {
+       "end": "2026-02",
+       "start": "2026-01"
+      },
+      "organization": "Synthetic Org Alpha",
+      "record_id": "PROJ-alpha",
+      "section": "projects",
+      "source_fields": [
+       {
+        "path": "category",
+        "value_sha256": "237761126f08cb64a1b3c1cec997c421ca10c4dedbda4647b6dbf5792478e6e1"
+       },
+       {
+        "path": "organization",
+        "value_sha256": "902a0b305ea79b74dcc63244b32e8181ef28d87a6d6eb55db7601b9c6d0bee89"
+       },
+       {
+        "path": "dates",
+        "value_sha256": "bdc6e200c6db330f40d927181a7c350bbf1051d71cd3a017012bbd44f07683e7"
+       }
+      ],
+      "status": "approved",
+      "title": "Synthetic Project Lead"
+     }
+    ],
+    "registry_version": 1
+   },
+   "schema_valid": true
+  },
+  {
+   "name": "stale field",
+   "problems": [
+    "APR-0001: record field scale.commits changed since approval (stale)"
+   ],
+   "records": {
+    "PROJ-alpha": {
+     "canonical_name": "Alpha",
+     "category": "project",
+     "confidentiality": "public",
+     "dates": {
+      "end": "2026-02-10",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Alpha",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-alpha/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "Synthetic contribution one for Alpha."
+      },
+      {
+       "claim_id": "PROJ-alpha/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Alpha."
+      }
+     ],
+     "record_id": "PROJ-alpha",
+     "results": [],
+     "scale": {
+      "commits": 13
+     },
+     "status": "completed-result-pending",
+     "validation": [
+      {
+       "claim_id": "PROJ-alpha/c003",
+       "evidence_confidence": "test-proven",
+       "statement": "Synthetic validation for Alpha."
+      }
+     ]
+    },
+    "PROJ-beta": {
+     "canonical_name": "Beta",
+     "category": "project",
+     "confidentiality": "public",
+     "dates": {
+      "end": "2026-02-10",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Beta",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-beta/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "Synthetic contribution one for Beta."
+      },
+      {
+       "claim_id": "PROJ-beta/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Beta."
+      }
+     ],
+     "record_id": "PROJ-beta",
+     "results": [],
+     "scale": {
+      "commits": 12
+     },
+     "status": "completed-result-pending",
+     "validation": [
+      {
+       "claim_id": "PROJ-beta/c003",
+       "evidence_confidence": "test-proven",
+       "statement": "Synthetic validation for Beta."
+      }
+     ]
+    }
+   },
+   "registry": {
+    "bullets": [
+     {
+      "approval_evidence": {
+       "kind": "user-message",
+       "recorded_by": "user",
+       "reference": "synthetic 2026-12-01"
+      },
+      "approval_id": "APR-0001",
+      "approved_on": "2026-12-01",
+      "authorship": "user-written",
+      "kind": "project_bullet",
+      "record_id": "PROJ-alpha",
+      "source_claims": [
+       {
+        "claim_id": "PROJ-alpha/c001",
+        "statement_sha256": "3924ca4edf4d1539ef6f99b37493b076e24f48268aac337592168939833cfd0a"
+       },
+       {
+        "claim_id": "PROJ-alpha/c002",
+        "statement_sha256": "fffb9d0eefafcc9a0bc1b81ac80f47126d09d26143e005142e898f083394a8d2"
+       }
+      ],
+      "source_fields": [
+       {
+        "path": "ownership_boundary",
+        "value_sha256": "0231c7ad81ab1a80e43476b4ff8fa4721b063840758bc37f34d1cf8af88cb2bc"
+       },
+       {
+        "path": "status",
+        "value_sha256": "64a35df043b5f94815d6632d12342dfc1597563a977df386a7cb5dbb8204efc6"
+       },
+       {
+        "path": "maturity",
+        "value_sha256": "216b3be9a33a8a29b834a531c25530d046037e1fdb96f306fb27b8ab7067104f"
+       },
+       {
+        "path": "impact.externally_demonstrated",
+        "value_sha256": "f31334156d7e5209dfc90f4f42f19e829fa93f75741665019395b045576b09a5"
+       },
+       {
+        "path": "scale.commits",
+        "value_sha256": "44d15d0c59bc9e7a48560f2e1e322c62982b88507be53578294452a2d590cbc0"
+       }
+      ],
+      "status": "approved",
+      "text": "Supported a synthetic build; did not lead it.",
+      "text_sha256": "1d4e964e9cb03ae30d72c5466873f2e3b129d54b360b3de4cf3761e9c8fdb384"
+     }
+    ],
+    "entry_labels": [
+     {
+      "approval_evidence": {
+       "kind": "user-message",
+       "recorded_by": "user",
+       "reference": "synthetic 2026-12-01"
+      },
+      "approval_id": "APR-0002",
+      "approved_on": "2026-12-01",
+      "as_of": "2026-12-01",
+      "date_basis": "engagement-period",
+      "dates": {
+       "end": "2026-02",
+       "start": "2026-01"
+      },
+      "organization": "Synthetic Org Alpha",
+      "record_id": "PROJ-alpha",
+      "section": "projects",
+      "source_fields": [
+       {
+        "path": "category",
+        "value_sha256": "237761126f08cb64a1b3c1cec997c421ca10c4dedbda4647b6dbf5792478e6e1"
+       },
+       {
+        "path": "organization",
+        "value_sha256": "902a0b305ea79b74dcc63244b32e8181ef28d87a6d6eb55db7601b9c6d0bee89"
+       },
+       {
+        "path": "dates",
+        "value_sha256": "bdc6e200c6db330f40d927181a7c350bbf1051d71cd3a017012bbd44f07683e7"
+       }
+      ],
+      "status": "approved",
+      "title": "Synthetic Project Lead"
+     }
+    ],
+    "registry_version": 1
+   },
+   "schema_valid": true
+  },
+  {
+   "name": "stale label field",
+   "problems": [
+    "APR-0002: record field dates changed since approval (stale)"
+   ],
+   "records": {
+    "PROJ-alpha": {
+     "canonical_name": "Alpha",
+     "category": "project",
+     "confidentiality": "public",
+     "dates": {
+      "end": "2026-03-01",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Alpha",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-alpha/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "Synthetic contribution one for Alpha."
+      },
+      {
+       "claim_id": "PROJ-alpha/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Alpha."
+      }
+     ],
+     "record_id": "PROJ-alpha",
+     "results": [],
+     "scale": {
+      "commits": 12
+     },
+     "status": "completed-result-pending",
+     "validation": [
+      {
+       "claim_id": "PROJ-alpha/c003",
+       "evidence_confidence": "test-proven",
+       "statement": "Synthetic validation for Alpha."
+      }
+     ]
+    },
+    "PROJ-beta": {
+     "canonical_name": "Beta",
+     "category": "project",
+     "confidentiality": "public",
+     "dates": {
+      "end": "2026-02-10",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Beta",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-beta/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "Synthetic contribution one for Beta."
+      },
+      {
+       "claim_id": "PROJ-beta/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Beta."
+      }
+     ],
+     "record_id": "PROJ-beta",
+     "results": [],
+     "scale": {
+      "commits": 12
+     },
+     "status": "completed-result-pending",
+     "validation": [
+      {
+       "claim_id": "PROJ-beta/c003",
+       "evidence_confidence": "test-proven",
+       "statement": "Synthetic validation for Beta."
+      }
+     ]
+    }
+   },
+   "registry": {
+    "bullets": [
+     {
+      "approval_evidence": {
+       "kind": "user-message",
+       "recorded_by": "user",
+       "reference": "synthetic 2026-12-01"
+      },
+      "approval_id": "APR-0001",
+      "approved_on": "2026-12-01",
+      "authorship": "user-written",
+      "kind": "project_bullet",
+      "record_id": "PROJ-alpha",
+      "source_claims": [
+       {
+        "claim_id": "PROJ-alpha/c001",
+        "statement_sha256": "3924ca4edf4d1539ef6f99b37493b076e24f48268aac337592168939833cfd0a"
+       },
+       {
+        "claim_id": "PROJ-alpha/c002",
+        "statement_sha256": "fffb9d0eefafcc9a0bc1b81ac80f47126d09d26143e005142e898f083394a8d2"
+       }
+      ],
+      "source_fields": [
+       {
+        "path": "ownership_boundary",
+        "value_sha256": "0231c7ad81ab1a80e43476b4ff8fa4721b063840758bc37f34d1cf8af88cb2bc"
+       },
+       {
+        "path": "status",
+        "value_sha256": "64a35df043b5f94815d6632d12342dfc1597563a977df386a7cb5dbb8204efc6"
+       },
+       {
+        "path": "maturity",
+        "value_sha256": "216b3be9a33a8a29b834a531c25530d046037e1fdb96f306fb27b8ab7067104f"
+       },
+       {
+        "path": "impact.externally_demonstrated",
+        "value_sha256": "f31334156d7e5209dfc90f4f42f19e829fa93f75741665019395b045576b09a5"
+       },
+       {
+        "path": "scale.commits",
+        "value_sha256": "44d15d0c59bc9e7a48560f2e1e322c62982b88507be53578294452a2d590cbc0"
+       }
+      ],
+      "status": "approved",
+      "text": "Supported a synthetic build; did not lead it.",
+      "text_sha256": "1d4e964e9cb03ae30d72c5466873f2e3b129d54b360b3de4cf3761e9c8fdb384"
+     }
+    ],
+    "entry_labels": [
+     {
+      "approval_evidence": {
+       "kind": "user-message",
+       "recorded_by": "user",
+       "reference": "synthetic 2026-12-01"
+      },
+      "approval_id": "APR-0002",
+      "approved_on": "2026-12-01",
+      "as_of": "2026-12-01",
+      "date_basis": "engagement-period",
+      "dates": {
+       "end": "2026-02",
+       "start": "2026-01"
+      },
+      "organization": "Synthetic Org Alpha",
+      "record_id": "PROJ-alpha",
+      "section": "projects",
+      "source_fields": [
+       {
+        "path": "category",
+        "value_sha256": "237761126f08cb64a1b3c1cec997c421ca10c4dedbda4647b6dbf5792478e6e1"
+       },
+       {
+        "path": "organization",
+        "value_sha256": "902a0b305ea79b74dcc63244b32e8181ef28d87a6d6eb55db7601b9c6d0bee89"
+       },
+       {
+        "path": "dates",
+        "value_sha256": "bdc6e200c6db330f40d927181a7c350bbf1051d71cd3a017012bbd44f07683e7"
+       }
+      ],
+      "status": "approved",
+      "title": "Synthetic Project Lead"
+     }
+    ],
+    "registry_version": 1
+   },
+   "schema_valid": true
+  },
+  {
+   "name": "veto is not staleness",
+   "problems": [],
+   "records": {
+    "PROJ-alpha": {
+     "canonical_name": "Alpha",
+     "category": "project",
+     "confidentiality": "private",
+     "cv_exclusion": true,
+     "dates": {
+      "end": "2026-02-10",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Alpha",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-alpha/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "Synthetic contribution one for Alpha."
+      },
+      {
+       "claim_id": "PROJ-alpha/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Alpha."
+      }
+     ],
+     "record_id": "PROJ-alpha",
+     "results": [],
+     "scale": {
+      "commits": 12
+     },
+     "status": "completed-result-pending",
+     "validation": [
+      {
+       "claim_id": "PROJ-alpha/c003",
+       "evidence_confidence": "test-proven",
+       "statement": "Synthetic validation for Alpha."
+      }
+     ]
+    },
+    "PROJ-beta": {
+     "canonical_name": "Beta",
+     "category": "project",
+     "confidentiality": "public",
+     "dates": {
+      "end": "2026-02-10",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Beta",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-beta/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "Synthetic contribution one for Beta."
+      },
+      {
+       "claim_id": "PROJ-beta/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Beta."
+      }
+     ],
+     "record_id": "PROJ-beta",
+     "results": [],
+     "scale": {
+      "commits": 12
+     },
+     "status": "completed-result-pending",
+     "validation": [
+      {
+       "claim_id": "PROJ-beta/c003",
+       "evidence_confidence": "test-proven",
+       "statement": "Synthetic validation for Beta."
+      }
+     ]
+    }
+   },
+   "registry": {
+    "bullets": [
+     {
+      "approval_evidence": {
+       "kind": "user-message",
+       "recorded_by": "user",
+       "reference": "synthetic 2026-12-01"
+      },
+      "approval_id": "APR-0001",
+      "approved_on": "2026-12-01",
+      "authorship": "user-written",
+      "kind": "project_bullet",
+      "record_id": "PROJ-alpha",
+      "source_claims": [
+       {
+        "claim_id": "PROJ-alpha/c001",
+        "statement_sha256": "3924ca4edf4d1539ef6f99b37493b076e24f48268aac337592168939833cfd0a"
+       },
+       {
+        "claim_id": "PROJ-alpha/c002",
+        "statement_sha256": "fffb9d0eefafcc9a0bc1b81ac80f47126d09d26143e005142e898f083394a8d2"
+       }
+      ],
+      "source_fields": [
+       {
+        "path": "ownership_boundary",
+        "value_sha256": "0231c7ad81ab1a80e43476b4ff8fa4721b063840758bc37f34d1cf8af88cb2bc"
+       },
+       {
+        "path": "status",
+        "value_sha256": "64a35df043b5f94815d6632d12342dfc1597563a977df386a7cb5dbb8204efc6"
+       },
+       {
+        "path": "maturity",
+        "value_sha256": "216b3be9a33a8a29b834a531c25530d046037e1fdb96f306fb27b8ab7067104f"
+       },
+       {
+        "path": "impact.externally_demonstrated",
+        "value_sha256": "f31334156d7e5209dfc90f4f42f19e829fa93f75741665019395b045576b09a5"
+       },
+       {
+        "path": "scale.commits",
+        "value_sha256": "44d15d0c59bc9e7a48560f2e1e322c62982b88507be53578294452a2d590cbc0"
+       }
+      ],
+      "status": "approved",
+      "text": "Supported a synthetic build; did not lead it.",
+      "text_sha256": "1d4e964e9cb03ae30d72c5466873f2e3b129d54b360b3de4cf3761e9c8fdb384"
+     }
+    ],
+    "entry_labels": [
+     {
+      "approval_evidence": {
+       "kind": "user-message",
+       "recorded_by": "user",
+       "reference": "synthetic 2026-12-01"
+      },
+      "approval_id": "APR-0002",
+      "approved_on": "2026-12-01",
+      "as_of": "2026-12-01",
+      "date_basis": "engagement-period",
+      "dates": {
+       "end": "2026-02",
+       "start": "2026-01"
+      },
+      "organization": "Synthetic Org Alpha",
+      "record_id": "PROJ-alpha",
+      "section": "projects",
+      "source_fields": [
+       {
+        "path": "category",
+        "value_sha256": "237761126f08cb64a1b3c1cec997c421ca10c4dedbda4647b6dbf5792478e6e1"
+       },
+       {
+        "path": "organization",
+        "value_sha256": "902a0b305ea79b74dcc63244b32e8181ef28d87a6d6eb55db7601b9c6d0bee89"
+       },
+       {
+        "path": "dates",
+        "value_sha256": "bdc6e200c6db330f40d927181a7c350bbf1051d71cd3a017012bbd44f07683e7"
+       }
+      ],
+      "status": "approved",
+      "title": "Synthetic Project Lead"
+     }
+    ],
+    "registry_version": 1
+   },
+   "schema_valid": true
+  },
+  {
+   "name": "forbidden field",
+   "problems": [
+    "APR-0001: confidentiality is not a validity field (veto, bookkeeping, or claim array)",
+    "APR-0001: record field confidentiality changed since approval (stale)"
+   ],
+   "records": {
+    "PROJ-alpha": {
+     "canonical_name": "Alpha",
+     "category": "project",
+     "confidentiality": "public",
+     "dates": {
+      "end": "2026-02-10",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Alpha",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-alpha/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "Synthetic contribution one for Alpha."
+      },
+      {
+       "claim_id": "PROJ-alpha/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Alpha."
+      }
+     ],
+     "record_id": "PROJ-alpha",
+     "results": [],
+     "scale": {
+      "commits": 12
+     },
+     "status": "completed-result-pending",
+     "validation": [
+      {
+       "claim_id": "PROJ-alpha/c003",
+       "evidence_confidence": "test-proven",
+       "statement": "Synthetic validation for Alpha."
+      }
+     ]
+    },
+    "PROJ-beta": {
+     "canonical_name": "Beta",
+     "category": "project",
+     "confidentiality": "public",
+     "dates": {
+      "end": "2026-02-10",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Beta",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-beta/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "Synthetic contribution one for Beta."
+      },
+      {
+       "claim_id": "PROJ-beta/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Beta."
+      }
+     ],
+     "record_id": "PROJ-beta",
+     "results": [],
+     "scale": {
+      "commits": 12
+     },
+     "status": "completed-result-pending",
+     "validation": [
+      {
+       "claim_id": "PROJ-beta/c003",
+       "evidence_confidence": "test-proven",
+       "statement": "Synthetic validation for Beta."
+      }
+     ]
+    }
+   },
+   "registry": {
+    "bullets": [
+     {
+      "approval_evidence": {
+       "kind": "user-message",
+       "recorded_by": "user",
+       "reference": "synthetic 2026-12-01"
+      },
+      "approval_id": "APR-0001",
+      "approved_on": "2026-12-01",
+      "authorship": "user-written",
+      "kind": "project_bullet",
+      "record_id": "PROJ-alpha",
+      "source_claims": [
+       {
+        "claim_id": "PROJ-alpha/c001",
+        "statement_sha256": "3924ca4edf4d1539ef6f99b37493b076e24f48268aac337592168939833cfd0a"
+       },
+       {
+        "claim_id": "PROJ-alpha/c002",
+        "statement_sha256": "fffb9d0eefafcc9a0bc1b81ac80f47126d09d26143e005142e898f083394a8d2"
+       }
+      ],
+      "source_fields": [
+       {
+        "path": "ownership_boundary",
+        "value_sha256": "0231c7ad81ab1a80e43476b4ff8fa4721b063840758bc37f34d1cf8af88cb2bc"
+       },
+       {
+        "path": "status",
+        "value_sha256": "64a35df043b5f94815d6632d12342dfc1597563a977df386a7cb5dbb8204efc6"
+       },
+       {
+        "path": "maturity",
+        "value_sha256": "216b3be9a33a8a29b834a531c25530d046037e1fdb96f306fb27b8ab7067104f"
+       },
+       {
+        "path": "impact.externally_demonstrated",
+        "value_sha256": "f31334156d7e5209dfc90f4f42f19e829fa93f75741665019395b045576b09a5"
+       },
+       {
+        "path": "scale.commits",
+        "value_sha256": "44d15d0c59bc9e7a48560f2e1e322c62982b88507be53578294452a2d590cbc0"
+       },
+       {
+        "path": "confidentiality",
+        "value_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+       }
+      ],
+      "status": "approved",
+      "text": "Supported a synthetic build; did not lead it.",
+      "text_sha256": "1d4e964e9cb03ae30d72c5466873f2e3b129d54b360b3de4cf3761e9c8fdb384"
+     }
+    ],
+    "entry_labels": [
+     {
+      "approval_evidence": {
+       "kind": "user-message",
+       "recorded_by": "user",
+       "reference": "synthetic 2026-12-01"
+      },
+      "approval_id": "APR-0002",
+      "approved_on": "2026-12-01",
+      "as_of": "2026-12-01",
+      "date_basis": "engagement-period",
+      "dates": {
+       "end": "2026-02",
+       "start": "2026-01"
+      },
+      "organization": "Synthetic Org Alpha",
+      "record_id": "PROJ-alpha",
+      "section": "projects",
+      "source_fields": [
+       {
+        "path": "category",
+        "value_sha256": "237761126f08cb64a1b3c1cec997c421ca10c4dedbda4647b6dbf5792478e6e1"
+       },
+       {
+        "path": "organization",
+        "value_sha256": "902a0b305ea79b74dcc63244b32e8181ef28d87a6d6eb55db7601b9c6d0bee89"
+       },
+       {
+        "path": "dates",
+        "value_sha256": "bdc6e200c6db330f40d927181a7c350bbf1051d71cd3a017012bbd44f07683e7"
+       }
+      ],
+      "status": "approved",
+      "title": "Synthetic Project Lead"
+     }
+    ],
+    "registry_version": 1
+   },
+   "schema_valid": true
+  },
+  {
+   "name": "missing baseline",
+   "problems": [
+    "APR-0001: missing baseline source field ownership_boundary"
+   ],
+   "records": {
+    "PROJ-alpha": {
+     "canonical_name": "Alpha",
+     "category": "project",
+     "confidentiality": "public",
+     "dates": {
+      "end": "2026-02-10",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Alpha",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-alpha/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "Synthetic contribution one for Alpha."
+      },
+      {
+       "claim_id": "PROJ-alpha/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Alpha."
+      }
+     ],
+     "record_id": "PROJ-alpha",
+     "results": [],
+     "scale": {
+      "commits": 12
+     },
+     "status": "completed-result-pending",
+     "validation": [
+      {
+       "claim_id": "PROJ-alpha/c003",
+       "evidence_confidence": "test-proven",
+       "statement": "Synthetic validation for Alpha."
+      }
+     ]
+    },
+    "PROJ-beta": {
+     "canonical_name": "Beta",
+     "category": "project",
+     "confidentiality": "public",
+     "dates": {
+      "end": "2026-02-10",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Beta",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-beta/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "Synthetic contribution one for Beta."
+      },
+      {
+       "claim_id": "PROJ-beta/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Beta."
+      }
+     ],
+     "record_id": "PROJ-beta",
+     "results": [],
+     "scale": {
+      "commits": 12
+     },
+     "status": "completed-result-pending",
+     "validation": [
+      {
+       "claim_id": "PROJ-beta/c003",
+       "evidence_confidence": "test-proven",
+       "statement": "Synthetic validation for Beta."
+      }
+     ]
+    }
+   },
+   "registry": {
+    "bullets": [
+     {
+      "approval_evidence": {
+       "kind": "user-message",
+       "recorded_by": "user",
+       "reference": "synthetic 2026-12-01"
+      },
+      "approval_id": "APR-0001",
+      "approved_on": "2026-12-01",
+      "authorship": "user-written",
+      "kind": "project_bullet",
+      "record_id": "PROJ-alpha",
+      "source_claims": [
+       {
+        "claim_id": "PROJ-alpha/c001",
+        "statement_sha256": "3924ca4edf4d1539ef6f99b37493b076e24f48268aac337592168939833cfd0a"
+       },
+       {
+        "claim_id": "PROJ-alpha/c002",
+        "statement_sha256": "fffb9d0eefafcc9a0bc1b81ac80f47126d09d26143e005142e898f083394a8d2"
+       }
+      ],
+      "source_fields": [
+       {
+        "path": "status",
+        "value_sha256": "64a35df043b5f94815d6632d12342dfc1597563a977df386a7cb5dbb8204efc6"
+       },
+       {
+        "path": "maturity",
+        "value_sha256": "216b3be9a33a8a29b834a531c25530d046037e1fdb96f306fb27b8ab7067104f"
+       },
+       {
+        "path": "impact.externally_demonstrated",
+        "value_sha256": "f31334156d7e5209dfc90f4f42f19e829fa93f75741665019395b045576b09a5"
+       },
+       {
+        "path": "scale.commits",
+        "value_sha256": "44d15d0c59bc9e7a48560f2e1e322c62982b88507be53578294452a2d590cbc0"
+       }
+      ],
+      "status": "approved",
+      "text": "Supported a synthetic build; did not lead it.",
+      "text_sha256": "1d4e964e9cb03ae30d72c5466873f2e3b129d54b360b3de4cf3761e9c8fdb384"
+     }
+    ],
+    "entry_labels": [
+     {
+      "approval_evidence": {
+       "kind": "user-message",
+       "recorded_by": "user",
+       "reference": "synthetic 2026-12-01"
+      },
+      "approval_id": "APR-0002",
+      "approved_on": "2026-12-01",
+      "as_of": "2026-12-01",
+      "date_basis": "engagement-period",
+      "dates": {
+       "end": "2026-02",
+       "start": "2026-01"
+      },
+      "organization": "Synthetic Org Alpha",
+      "record_id": "PROJ-alpha",
+      "section": "projects",
+      "source_fields": [
+       {
+        "path": "category",
+        "value_sha256": "237761126f08cb64a1b3c1cec997c421ca10c4dedbda4647b6dbf5792478e6e1"
+       },
+       {
+        "path": "organization",
+        "value_sha256": "902a0b305ea79b74dcc63244b32e8181ef28d87a6d6eb55db7601b9c6d0bee89"
+       },
+       {
+        "path": "dates",
+        "value_sha256": "bdc6e200c6db330f40d927181a7c350bbf1051d71cd3a017012bbd44f07683e7"
+       }
+      ],
+      "status": "approved",
+      "title": "Synthetic Project Lead"
+     }
+    ],
+    "registry_version": 1
+   },
+   "schema_valid": true
+  },
+  {
+   "name": "optional absent",
+   "problems": [
+    "APR-0001: optional source field scale.absent is absent (only baseline fields may pin absence)",
+    "APR-0001: record field scale.absent changed since approval (stale)"
+   ],
+   "records": {
+    "PROJ-alpha": {
+     "canonical_name": "Alpha",
+     "category": "project",
+     "confidentiality": "public",
+     "dates": {
+      "end": "2026-02-10",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Alpha",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-alpha/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "Synthetic contribution one for Alpha."
+      },
+      {
+       "claim_id": "PROJ-alpha/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Alpha."
+      }
+     ],
+     "record_id": "PROJ-alpha",
+     "results": [],
+     "scale": {
+      "commits": 12
+     },
+     "status": "completed-result-pending",
+     "validation": [
+      {
+       "claim_id": "PROJ-alpha/c003",
+       "evidence_confidence": "test-proven",
+       "statement": "Synthetic validation for Alpha."
+      }
+     ]
+    },
+    "PROJ-beta": {
+     "canonical_name": "Beta",
+     "category": "project",
+     "confidentiality": "public",
+     "dates": {
+      "end": "2026-02-10",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Beta",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-beta/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "Synthetic contribution one for Beta."
+      },
+      {
+       "claim_id": "PROJ-beta/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Beta."
+      }
+     ],
+     "record_id": "PROJ-beta",
+     "results": [],
+     "scale": {
+      "commits": 12
+     },
+     "status": "completed-result-pending",
+     "validation": [
+      {
+       "claim_id": "PROJ-beta/c003",
+       "evidence_confidence": "test-proven",
+       "statement": "Synthetic validation for Beta."
+      }
+     ]
+    }
+   },
+   "registry": {
+    "bullets": [
+     {
+      "approval_evidence": {
+       "kind": "user-message",
+       "recorded_by": "user",
+       "reference": "synthetic 2026-12-01"
+      },
+      "approval_id": "APR-0001",
+      "approved_on": "2026-12-01",
+      "authorship": "user-written",
+      "kind": "project_bullet",
+      "record_id": "PROJ-alpha",
+      "source_claims": [
+       {
+        "claim_id": "PROJ-alpha/c001",
+        "statement_sha256": "3924ca4edf4d1539ef6f99b37493b076e24f48268aac337592168939833cfd0a"
+       },
+       {
+        "claim_id": "PROJ-alpha/c002",
+        "statement_sha256": "fffb9d0eefafcc9a0bc1b81ac80f47126d09d26143e005142e898f083394a8d2"
+       }
+      ],
+      "source_fields": [
+       {
+        "path": "ownership_boundary",
+        "value_sha256": "0231c7ad81ab1a80e43476b4ff8fa4721b063840758bc37f34d1cf8af88cb2bc"
+       },
+       {
+        "path": "status",
+        "value_sha256": "64a35df043b5f94815d6632d12342dfc1597563a977df386a7cb5dbb8204efc6"
+       },
+       {
+        "path": "maturity",
+        "value_sha256": "216b3be9a33a8a29b834a531c25530d046037e1fdb96f306fb27b8ab7067104f"
+       },
+       {
+        "path": "impact.externally_demonstrated",
+        "value_sha256": "f31334156d7e5209dfc90f4f42f19e829fa93f75741665019395b045576b09a5"
+       },
+       {
+        "path": "scale.commits",
+        "value_sha256": "44d15d0c59bc9e7a48560f2e1e322c62982b88507be53578294452a2d590cbc0"
+       },
+       {
+        "path": "scale.absent",
+        "value_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+       }
+      ],
+      "status": "approved",
+      "text": "Supported a synthetic build; did not lead it.",
+      "text_sha256": "1d4e964e9cb03ae30d72c5466873f2e3b129d54b360b3de4cf3761e9c8fdb384"
+     }
+    ],
+    "entry_labels": [
+     {
+      "approval_evidence": {
+       "kind": "user-message",
+       "recorded_by": "user",
+       "reference": "synthetic 2026-12-01"
+      },
+      "approval_id": "APR-0002",
+      "approved_on": "2026-12-01",
+      "as_of": "2026-12-01",
+      "date_basis": "engagement-period",
+      "dates": {
+       "end": "2026-02",
+       "start": "2026-01"
+      },
+      "organization": "Synthetic Org Alpha",
+      "record_id": "PROJ-alpha",
+      "section": "projects",
+      "source_fields": [
+       {
+        "path": "category",
+        "value_sha256": "237761126f08cb64a1b3c1cec997c421ca10c4dedbda4647b6dbf5792478e6e1"
+       },
+       {
+        "path": "organization",
+        "value_sha256": "902a0b305ea79b74dcc63244b32e8181ef28d87a6d6eb55db7601b9c6d0bee89"
+       },
+       {
+        "path": "dates",
+        "value_sha256": "bdc6e200c6db330f40d927181a7c350bbf1051d71cd3a017012bbd44f07683e7"
+       }
+      ],
+      "status": "approved",
+      "title": "Synthetic Project Lead"
+     }
+    ],
+    "registry_version": 1
+   },
+   "schema_valid": true
+  },
+  {
+   "name": "path through list",
+   "problems": [
+    "APR-0001: personal_contributions.x passes through a non-mapping",
+    "APR-0001: personal_contributions.x is not a validity field (veto, bookkeeping, or claim array)"
+   ],
+   "records": {
+    "PROJ-alpha": {
+     "canonical_name": "Alpha",
+     "category": "project",
+     "confidentiality": "public",
+     "dates": {
+      "end": "2026-02-10",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Alpha",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-alpha/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "Synthetic contribution one for Alpha."
+      },
+      {
+       "claim_id": "PROJ-alpha/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Alpha."
+      }
+     ],
+     "record_id": "PROJ-alpha",
+     "results": [],
+     "scale": {
+      "commits": 12
+     },
+     "status": "completed-result-pending",
+     "validation": [
+      {
+       "claim_id": "PROJ-alpha/c003",
+       "evidence_confidence": "test-proven",
+       "statement": "Synthetic validation for Alpha."
+      }
+     ]
+    },
+    "PROJ-beta": {
+     "canonical_name": "Beta",
+     "category": "project",
+     "confidentiality": "public",
+     "dates": {
+      "end": "2026-02-10",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Beta",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-beta/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "Synthetic contribution one for Beta."
+      },
+      {
+       "claim_id": "PROJ-beta/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Beta."
+      }
+     ],
+     "record_id": "PROJ-beta",
+     "results": [],
+     "scale": {
+      "commits": 12
+     },
+     "status": "completed-result-pending",
+     "validation": [
+      {
+       "claim_id": "PROJ-beta/c003",
+       "evidence_confidence": "test-proven",
+       "statement": "Synthetic validation for Beta."
+      }
+     ]
+    }
+   },
+   "registry": {
+    "bullets": [
+     {
+      "approval_evidence": {
+       "kind": "user-message",
+       "recorded_by": "user",
+       "reference": "synthetic 2026-12-01"
+      },
+      "approval_id": "APR-0001",
+      "approved_on": "2026-12-01",
+      "authorship": "user-written",
+      "kind": "project_bullet",
+      "record_id": "PROJ-alpha",
+      "source_claims": [
+       {
+        "claim_id": "PROJ-alpha/c001",
+        "statement_sha256": "3924ca4edf4d1539ef6f99b37493b076e24f48268aac337592168939833cfd0a"
+       },
+       {
+        "claim_id": "PROJ-alpha/c002",
+        "statement_sha256": "fffb9d0eefafcc9a0bc1b81ac80f47126d09d26143e005142e898f083394a8d2"
+       }
+      ],
+      "source_fields": [
+       {
+        "path": "ownership_boundary",
+        "value_sha256": "0231c7ad81ab1a80e43476b4ff8fa4721b063840758bc37f34d1cf8af88cb2bc"
+       },
+       {
+        "path": "status",
+        "value_sha256": "64a35df043b5f94815d6632d12342dfc1597563a977df386a7cb5dbb8204efc6"
+       },
+       {
+        "path": "maturity",
+        "value_sha256": "216b3be9a33a8a29b834a531c25530d046037e1fdb96f306fb27b8ab7067104f"
+       },
+       {
+        "path": "impact.externally_demonstrated",
+        "value_sha256": "f31334156d7e5209dfc90f4f42f19e829fa93f75741665019395b045576b09a5"
+       },
+       {
+        "path": "scale.commits",
+        "value_sha256": "44d15d0c59bc9e7a48560f2e1e322c62982b88507be53578294452a2d590cbc0"
+       },
+       {
+        "path": "personal_contributions.x",
+        "value_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+       }
+      ],
+      "status": "approved",
+      "text": "Supported a synthetic build; did not lead it.",
+      "text_sha256": "1d4e964e9cb03ae30d72c5466873f2e3b129d54b360b3de4cf3761e9c8fdb384"
+     }
+    ],
+    "entry_labels": [
+     {
+      "approval_evidence": {
+       "kind": "user-message",
+       "recorded_by": "user",
+       "reference": "synthetic 2026-12-01"
+      },
+      "approval_id": "APR-0002",
+      "approved_on": "2026-12-01",
+      "as_of": "2026-12-01",
+      "date_basis": "engagement-period",
+      "dates": {
+       "end": "2026-02",
+       "start": "2026-01"
+      },
+      "organization": "Synthetic Org Alpha",
+      "record_id": "PROJ-alpha",
+      "section": "projects",
+      "source_fields": [
+       {
+        "path": "category",
+        "value_sha256": "237761126f08cb64a1b3c1cec997c421ca10c4dedbda4647b6dbf5792478e6e1"
+       },
+       {
+        "path": "organization",
+        "value_sha256": "902a0b305ea79b74dcc63244b32e8181ef28d87a6d6eb55db7601b9c6d0bee89"
+       },
+       {
+        "path": "dates",
+        "value_sha256": "bdc6e200c6db330f40d927181a7c350bbf1051d71cd3a017012bbd44f07683e7"
+       }
+      ],
+      "status": "approved",
+      "title": "Synthetic Project Lead"
+     }
+    ],
+    "registry_version": 1
+   },
+   "schema_valid": true
+  },
+  {
+   "name": "unknown record",
+   "problems": [
+    "APR-0001: unknown record PROJ-nope"
+   ],
+   "records": {
+    "PROJ-alpha": {
+     "canonical_name": "Alpha",
+     "category": "project",
+     "confidentiality": "public",
+     "dates": {
+      "end": "2026-02-10",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Alpha",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-alpha/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "Synthetic contribution one for Alpha."
+      },
+      {
+       "claim_id": "PROJ-alpha/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Alpha."
+      }
+     ],
+     "record_id": "PROJ-alpha",
+     "results": [],
+     "scale": {
+      "commits": 12
+     },
+     "status": "completed-result-pending",
+     "validation": [
+      {
+       "claim_id": "PROJ-alpha/c003",
+       "evidence_confidence": "test-proven",
+       "statement": "Synthetic validation for Alpha."
+      }
+     ]
+    },
+    "PROJ-beta": {
+     "canonical_name": "Beta",
+     "category": "project",
+     "confidentiality": "public",
+     "dates": {
+      "end": "2026-02-10",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Beta",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-beta/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "Synthetic contribution one for Beta."
+      },
+      {
+       "claim_id": "PROJ-beta/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Beta."
+      }
+     ],
+     "record_id": "PROJ-beta",
+     "results": [],
+     "scale": {
+      "commits": 12
+     },
+     "status": "completed-result-pending",
+     "validation": [
+      {
+       "claim_id": "PROJ-beta/c003",
+       "evidence_confidence": "test-proven",
+       "statement": "Synthetic validation for Beta."
+      }
+     ]
+    }
+   },
+   "registry": {
+    "bullets": [
+     {
+      "approval_evidence": {
+       "kind": "user-message",
+       "recorded_by": "user",
+       "reference": "synthetic 2026-12-01"
+      },
+      "approval_id": "APR-0001",
+      "approved_on": "2026-12-01",
+      "authorship": "user-written",
+      "kind": "project_bullet",
+      "record_id": "PROJ-nope",
+      "source_claims": [
+       {
+        "claim_id": "PROJ-alpha/c001",
+        "statement_sha256": "3924ca4edf4d1539ef6f99b37493b076e24f48268aac337592168939833cfd0a"
+       },
+       {
+        "claim_id": "PROJ-alpha/c002",
+        "statement_sha256": "fffb9d0eefafcc9a0bc1b81ac80f47126d09d26143e005142e898f083394a8d2"
+       }
+      ],
+      "source_fields": [
+       {
+        "path": "ownership_boundary",
+        "value_sha256": "0231c7ad81ab1a80e43476b4ff8fa4721b063840758bc37f34d1cf8af88cb2bc"
+       },
+       {
+        "path": "status",
+        "value_sha256": "64a35df043b5f94815d6632d12342dfc1597563a977df386a7cb5dbb8204efc6"
+       },
+       {
+        "path": "maturity",
+        "value_sha256": "216b3be9a33a8a29b834a531c25530d046037e1fdb96f306fb27b8ab7067104f"
+       },
+       {
+        "path": "impact.externally_demonstrated",
+        "value_sha256": "f31334156d7e5209dfc90f4f42f19e829fa93f75741665019395b045576b09a5"
+       },
+       {
+        "path": "scale.commits",
+        "value_sha256": "44d15d0c59bc9e7a48560f2e1e322c62982b88507be53578294452a2d590cbc0"
+       }
+      ],
+      "status": "approved",
+      "text": "Supported a synthetic build; did not lead it.",
+      "text_sha256": "1d4e964e9cb03ae30d72c5466873f2e3b129d54b360b3de4cf3761e9c8fdb384"
+     }
+    ],
+    "entry_labels": [
+     {
+      "approval_evidence": {
+       "kind": "user-message",
+       "recorded_by": "user",
+       "reference": "synthetic 2026-12-01"
+      },
+      "approval_id": "APR-0002",
+      "approved_on": "2026-12-01",
+      "as_of": "2026-12-01",
+      "date_basis": "engagement-period",
+      "dates": {
+       "end": "2026-02",
+       "start": "2026-01"
+      },
+      "organization": "Synthetic Org Alpha",
+      "record_id": "PROJ-alpha",
+      "section": "projects",
+      "source_fields": [
+       {
+        "path": "category",
+        "value_sha256": "237761126f08cb64a1b3c1cec997c421ca10c4dedbda4647b6dbf5792478e6e1"
+       },
+       {
+        "path": "organization",
+        "value_sha256": "902a0b305ea79b74dcc63244b32e8181ef28d87a6d6eb55db7601b9c6d0bee89"
+       },
+       {
+        "path": "dates",
+        "value_sha256": "bdc6e200c6db330f40d927181a7c350bbf1051d71cd3a017012bbd44f07683e7"
+       }
+      ],
+      "status": "approved",
+      "title": "Synthetic Project Lead"
+     }
+    ],
+    "registry_version": 1
+   },
+   "schema_valid": true
+  },
+  {
+   "name": "duplicate id",
+   "problems": [
+    "APR-0001: duplicate approval_id"
+   ],
+   "records": {
+    "PROJ-alpha": {
+     "canonical_name": "Alpha",
+     "category": "project",
+     "confidentiality": "public",
+     "dates": {
+      "end": "2026-02-10",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Alpha",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-alpha/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "Synthetic contribution one for Alpha."
+      },
+      {
+       "claim_id": "PROJ-alpha/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Alpha."
+      }
+     ],
+     "record_id": "PROJ-alpha",
+     "results": [],
+     "scale": {
+      "commits": 12
+     },
+     "status": "completed-result-pending",
+     "validation": [
+      {
+       "claim_id": "PROJ-alpha/c003",
+       "evidence_confidence": "test-proven",
+       "statement": "Synthetic validation for Alpha."
+      }
+     ]
+    },
+    "PROJ-beta": {
+     "canonical_name": "Beta",
+     "category": "project",
+     "confidentiality": "public",
+     "dates": {
+      "end": "2026-02-10",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Beta",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-beta/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "Synthetic contribution one for Beta."
+      },
+      {
+       "claim_id": "PROJ-beta/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Beta."
+      }
+     ],
+     "record_id": "PROJ-beta",
+     "results": [],
+     "scale": {
+      "commits": 12
+     },
+     "status": "completed-result-pending",
+     "validation": [
+      {
+       "claim_id": "PROJ-beta/c003",
+       "evidence_confidence": "test-proven",
+       "statement": "Synthetic validation for Beta."
+      }
+     ]
+    }
+   },
+   "registry": {
+    "bullets": [
+     {
+      "approval_evidence": {
+       "kind": "user-message",
+       "recorded_by": "user",
+       "reference": "synthetic 2026-12-01"
+      },
+      "approval_id": "APR-0001",
+      "approved_on": "2026-12-01",
+      "authorship": "user-written",
+      "kind": "project_bullet",
+      "record_id": "PROJ-alpha",
+      "source_claims": [
+       {
+        "claim_id": "PROJ-alpha/c001",
+        "statement_sha256": "3924ca4edf4d1539ef6f99b37493b076e24f48268aac337592168939833cfd0a"
+       },
+       {
+        "claim_id": "PROJ-alpha/c002",
+        "statement_sha256": "fffb9d0eefafcc9a0bc1b81ac80f47126d09d26143e005142e898f083394a8d2"
+       }
+      ],
+      "source_fields": [
+       {
+        "path": "ownership_boundary",
+        "value_sha256": "0231c7ad81ab1a80e43476b4ff8fa4721b063840758bc37f34d1cf8af88cb2bc"
+       },
+       {
+        "path": "status",
+        "value_sha256": "64a35df043b5f94815d6632d12342dfc1597563a977df386a7cb5dbb8204efc6"
+       },
+       {
+        "path": "maturity",
+        "value_sha256": "216b3be9a33a8a29b834a531c25530d046037e1fdb96f306fb27b8ab7067104f"
+       },
+       {
+        "path": "impact.externally_demonstrated",
+        "value_sha256": "f31334156d7e5209dfc90f4f42f19e829fa93f75741665019395b045576b09a5"
+       },
+       {
+        "path": "scale.commits",
+        "value_sha256": "44d15d0c59bc9e7a48560f2e1e322c62982b88507be53578294452a2d590cbc0"
+       }
+      ],
+      "status": "approved",
+      "text": "Supported a synthetic build; did not lead it.",
+      "text_sha256": "1d4e964e9cb03ae30d72c5466873f2e3b129d54b360b3de4cf3761e9c8fdb384"
+     },
+     {
+      "approval_evidence": {
+       "kind": "user-message",
+       "recorded_by": "user",
+       "reference": "synthetic 2026-12-01"
+      },
+      "approval_id": "APR-0001",
+      "approved_on": "2026-12-01",
+      "authorship": "user-written",
+      "kind": "project_bullet",
+      "record_id": "PROJ-alpha",
+      "source_claims": [
+       {
+        "claim_id": "PROJ-alpha/c001",
+        "statement_sha256": "3924ca4edf4d1539ef6f99b37493b076e24f48268aac337592168939833cfd0a"
+       },
+       {
+        "claim_id": "PROJ-alpha/c002",
+        "statement_sha256": "fffb9d0eefafcc9a0bc1b81ac80f47126d09d26143e005142e898f083394a8d2"
+       }
+      ],
+      "source_fields": [
+       {
+        "path": "ownership_boundary",
+        "value_sha256": "0231c7ad81ab1a80e43476b4ff8fa4721b063840758bc37f34d1cf8af88cb2bc"
+       },
+       {
+        "path": "status",
+        "value_sha256": "64a35df043b5f94815d6632d12342dfc1597563a977df386a7cb5dbb8204efc6"
+       },
+       {
+        "path": "maturity",
+        "value_sha256": "216b3be9a33a8a29b834a531c25530d046037e1fdb96f306fb27b8ab7067104f"
+       },
+       {
+        "path": "impact.externally_demonstrated",
+        "value_sha256": "f31334156d7e5209dfc90f4f42f19e829fa93f75741665019395b045576b09a5"
+       },
+       {
+        "path": "scale.commits",
+        "value_sha256": "44d15d0c59bc9e7a48560f2e1e322c62982b88507be53578294452a2d590cbc0"
+       }
+      ],
+      "status": "approved",
+      "text": "Supported a synthetic build; did not lead it.",
+      "text_sha256": "1d4e964e9cb03ae30d72c5466873f2e3b129d54b360b3de4cf3761e9c8fdb384"
+     }
+    ],
+    "entry_labels": [
+     {
+      "approval_evidence": {
+       "kind": "user-message",
+       "recorded_by": "user",
+       "reference": "synthetic 2026-12-01"
+      },
+      "approval_id": "APR-0002",
+      "approved_on": "2026-12-01",
+      "as_of": "2026-12-01",
+      "date_basis": "engagement-period",
+      "dates": {
+       "end": "2026-02",
+       "start": "2026-01"
+      },
+      "organization": "Synthetic Org Alpha",
+      "record_id": "PROJ-alpha",
+      "section": "projects",
+      "source_fields": [
+       {
+        "path": "category",
+        "value_sha256": "237761126f08cb64a1b3c1cec997c421ca10c4dedbda4647b6dbf5792478e6e1"
+       },
+       {
+        "path": "organization",
+        "value_sha256": "902a0b305ea79b74dcc63244b32e8181ef28d87a6d6eb55db7601b9c6d0bee89"
+       },
+       {
+        "path": "dates",
+        "value_sha256": "bdc6e200c6db330f40d927181a7c350bbf1051d71cd3a017012bbd44f07683e7"
+       }
+      ],
+      "status": "approved",
+      "title": "Synthetic Project Lead"
+     }
+    ],
+    "registry_version": 1
+   },
+   "schema_valid": true
+  },
+  {
+   "name": "second approved label",
+   "problems": [
+    "PROJ-alpha: more than one approved entry label"
+   ],
+   "records": {
+    "PROJ-alpha": {
+     "canonical_name": "Alpha",
+     "category": "project",
+     "confidentiality": "public",
+     "dates": {
+      "end": "2026-02-10",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Alpha",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-alpha/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "Synthetic contribution one for Alpha."
+      },
+      {
+       "claim_id": "PROJ-alpha/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Alpha."
+      }
+     ],
+     "record_id": "PROJ-alpha",
+     "results": [],
+     "scale": {
+      "commits": 12
+     },
+     "status": "completed-result-pending",
+     "validation": [
+      {
+       "claim_id": "PROJ-alpha/c003",
+       "evidence_confidence": "test-proven",
+       "statement": "Synthetic validation for Alpha."
+      }
+     ]
+    },
+    "PROJ-beta": {
+     "canonical_name": "Beta",
+     "category": "project",
+     "confidentiality": "public",
+     "dates": {
+      "end": "2026-02-10",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Beta",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-beta/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "Synthetic contribution one for Beta."
+      },
+      {
+       "claim_id": "PROJ-beta/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Beta."
+      }
+     ],
+     "record_id": "PROJ-beta",
+     "results": [],
+     "scale": {
+      "commits": 12
+     },
+     "status": "completed-result-pending",
+     "validation": [
+      {
+       "claim_id": "PROJ-beta/c003",
+       "evidence_confidence": "test-proven",
+       "statement": "Synthetic validation for Beta."
+      }
+     ]
+    }
+   },
+   "registry": {
+    "bullets": [
+     {
+      "approval_evidence": {
+       "kind": "user-message",
+       "recorded_by": "user",
+       "reference": "synthetic 2026-12-01"
+      },
+      "approval_id": "APR-0001",
+      "approved_on": "2026-12-01",
+      "authorship": "user-written",
+      "kind": "project_bullet",
+      "record_id": "PROJ-alpha",
+      "source_claims": [
+       {
+        "claim_id": "PROJ-alpha/c001",
+        "statement_sha256": "3924ca4edf4d1539ef6f99b37493b076e24f48268aac337592168939833cfd0a"
+       },
+       {
+        "claim_id": "PROJ-alpha/c002",
+        "statement_sha256": "fffb9d0eefafcc9a0bc1b81ac80f47126d09d26143e005142e898f083394a8d2"
+       }
+      ],
+      "source_fields": [
+       {
+        "path": "ownership_boundary",
+        "value_sha256": "0231c7ad81ab1a80e43476b4ff8fa4721b063840758bc37f34d1cf8af88cb2bc"
+       },
+       {
+        "path": "status",
+        "value_sha256": "64a35df043b5f94815d6632d12342dfc1597563a977df386a7cb5dbb8204efc6"
+       },
+       {
+        "path": "maturity",
+        "value_sha256": "216b3be9a33a8a29b834a531c25530d046037e1fdb96f306fb27b8ab7067104f"
+       },
+       {
+        "path": "impact.externally_demonstrated",
+        "value_sha256": "f31334156d7e5209dfc90f4f42f19e829fa93f75741665019395b045576b09a5"
+       },
+       {
+        "path": "scale.commits",
+        "value_sha256": "44d15d0c59bc9e7a48560f2e1e322c62982b88507be53578294452a2d590cbc0"
+       }
+      ],
+      "status": "approved",
+      "text": "Supported a synthetic build; did not lead it.",
+      "text_sha256": "1d4e964e9cb03ae30d72c5466873f2e3b129d54b360b3de4cf3761e9c8fdb384"
+     }
+    ],
+    "entry_labels": [
+     {
+      "approval_evidence": {
+       "kind": "user-message",
+       "recorded_by": "user",
+       "reference": "synthetic 2026-12-01"
+      },
+      "approval_id": "APR-0002",
+      "approved_on": "2026-12-01",
+      "as_of": "2026-12-01",
+      "date_basis": "engagement-period",
+      "dates": {
+       "end": "2026-02",
+       "start": "2026-01"
+      },
+      "organization": "Synthetic Org Alpha",
+      "record_id": "PROJ-alpha",
+      "section": "projects",
+      "source_fields": [
+       {
+        "path": "category",
+        "value_sha256": "237761126f08cb64a1b3c1cec997c421ca10c4dedbda4647b6dbf5792478e6e1"
+       },
+       {
+        "path": "organization",
+        "value_sha256": "902a0b305ea79b74dcc63244b32e8181ef28d87a6d6eb55db7601b9c6d0bee89"
+       },
+       {
+        "path": "dates",
+        "value_sha256": "bdc6e200c6db330f40d927181a7c350bbf1051d71cd3a017012bbd44f07683e7"
+       }
+      ],
+      "status": "approved",
+      "title": "Synthetic Project Lead"
+     },
+     {
+      "approval_evidence": {
+       "kind": "user-message",
+       "recorded_by": "user",
+       "reference": "synthetic 2026-12-01"
+      },
+      "approval_id": "APR-0003",
+      "approved_on": "2026-12-01",
+      "as_of": "2026-12-01",
+      "date_basis": "engagement-period",
+      "dates": {
+       "end": "2026-02",
+       "start": "2026-01"
+      },
+      "organization": "Synthetic Org Alpha",
+      "record_id": "PROJ-alpha",
+      "section": "projects",
+      "source_fields": [
+       {
+        "path": "category",
+        "value_sha256": "237761126f08cb64a1b3c1cec997c421ca10c4dedbda4647b6dbf5792478e6e1"
+       },
+       {
+        "path": "organization",
+        "value_sha256": "902a0b305ea79b74dcc63244b32e8181ef28d87a6d6eb55db7601b9c6d0bee89"
+       },
+       {
+        "path": "dates",
+        "value_sha256": "bdc6e200c6db330f40d927181a7c350bbf1051d71cd3a017012bbd44f07683e7"
+       }
+      ],
+      "status": "approved",
+      "title": "Synthetic Project Lead"
+     }
+    ],
+    "registry_version": 1
+   },
+   "schema_valid": true
+  },
+  {
+   "name": "pilot section",
+   "problems": [
+    "APR-0002: pilot entries must use section projects"
+   ],
+   "records": {
+    "PROJ-alpha": {
+     "canonical_name": "Alpha",
+     "category": "project",
+     "confidentiality": "public",
+     "dates": {
+      "end": "2026-02-10",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Alpha",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-alpha/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "Synthetic contribution one for Alpha."
+      },
+      {
+       "claim_id": "PROJ-alpha/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Alpha."
+      }
+     ],
+     "record_id": "PROJ-alpha",
+     "results": [],
+     "scale": {
+      "commits": 12
+     },
+     "status": "completed-result-pending",
+     "validation": [
+      {
+       "claim_id": "PROJ-alpha/c003",
+       "evidence_confidence": "test-proven",
+       "statement": "Synthetic validation for Alpha."
+      }
+     ]
+    },
+    "PROJ-beta": {
+     "canonical_name": "Beta",
+     "category": "project",
+     "confidentiality": "public",
+     "dates": {
+      "end": "2026-02-10",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Beta",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-beta/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "Synthetic contribution one for Beta."
+      },
+      {
+       "claim_id": "PROJ-beta/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Beta."
+      }
+     ],
+     "record_id": "PROJ-beta",
+     "results": [],
+     "scale": {
+      "commits": 12
+     },
+     "status": "completed-result-pending",
+     "validation": [
+      {
+       "claim_id": "PROJ-beta/c003",
+       "evidence_confidence": "test-proven",
+       "statement": "Synthetic validation for Beta."
+      }
+     ]
+    }
+   },
+   "registry": {
+    "bullets": [
+     {
+      "approval_evidence": {
+       "kind": "user-message",
+       "recorded_by": "user",
+       "reference": "synthetic 2026-12-01"
+      },
+      "approval_id": "APR-0001",
+      "approved_on": "2026-12-01",
+      "authorship": "user-written",
+      "kind": "project_bullet",
+      "record_id": "PROJ-alpha",
+      "source_claims": [
+       {
+        "claim_id": "PROJ-alpha/c001",
+        "statement_sha256": "3924ca4edf4d1539ef6f99b37493b076e24f48268aac337592168939833cfd0a"
+       },
+       {
+        "claim_id": "PROJ-alpha/c002",
+        "statement_sha256": "fffb9d0eefafcc9a0bc1b81ac80f47126d09d26143e005142e898f083394a8d2"
+       }
+      ],
+      "source_fields": [
+       {
+        "path": "ownership_boundary",
+        "value_sha256": "0231c7ad81ab1a80e43476b4ff8fa4721b063840758bc37f34d1cf8af88cb2bc"
+       },
+       {
+        "path": "status",
+        "value_sha256": "64a35df043b5f94815d6632d12342dfc1597563a977df386a7cb5dbb8204efc6"
+       },
+       {
+        "path": "maturity",
+        "value_sha256": "216b3be9a33a8a29b834a531c25530d046037e1fdb96f306fb27b8ab7067104f"
+       },
+       {
+        "path": "impact.externally_demonstrated",
+        "value_sha256": "f31334156d7e5209dfc90f4f42f19e829fa93f75741665019395b045576b09a5"
+       },
+       {
+        "path": "scale.commits",
+        "value_sha256": "44d15d0c59bc9e7a48560f2e1e322c62982b88507be53578294452a2d590cbc0"
+       }
+      ],
+      "status": "approved",
+      "text": "Supported a synthetic build; did not lead it.",
+      "text_sha256": "1d4e964e9cb03ae30d72c5466873f2e3b129d54b360b3de4cf3761e9c8fdb384"
+     }
+    ],
+    "entry_labels": [
+     {
+      "approval_evidence": {
+       "kind": "user-message",
+       "recorded_by": "user",
+       "reference": "synthetic 2026-12-01"
+      },
+      "approval_id": "APR-0002",
+      "approved_on": "2026-12-01",
+      "as_of": "2026-12-01",
+      "date_basis": "engagement-period",
+      "dates": {
+       "end": "2026-02",
+       "start": "2026-01"
+      },
+      "organization": "Synthetic Org Alpha",
+      "record_id": "PROJ-alpha",
+      "section": "experience",
+      "source_fields": [
+       {
+        "path": "category",
+        "value_sha256": "237761126f08cb64a1b3c1cec997c421ca10c4dedbda4647b6dbf5792478e6e1"
+       },
+       {
+        "path": "organization",
+        "value_sha256": "902a0b305ea79b74dcc63244b32e8181ef28d87a6d6eb55db7601b9c6d0bee89"
+       },
+       {
+        "path": "dates",
+        "value_sha256": "bdc6e200c6db330f40d927181a7c350bbf1051d71cd3a017012bbd44f07683e7"
+       }
+      ],
+      "status": "approved",
+      "title": "Synthetic Project Lead"
+     }
+    ],
+    "registry_version": 1
+   },
+   "schema_valid": true
+  },
+  {
+   "name": "bad authorship (schema)",
+   "problems": null,
+   "records": {
+    "PROJ-alpha": {
+     "canonical_name": "Alpha",
+     "category": "project",
+     "confidentiality": "public",
+     "dates": {
+      "end": "2026-02-10",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Alpha",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-alpha/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "Synthetic contribution one for Alpha."
+      },
+      {
+       "claim_id": "PROJ-alpha/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Alpha."
+      }
+     ],
+     "record_id": "PROJ-alpha",
+     "results": [],
+     "scale": {
+      "commits": 12
+     },
+     "status": "completed-result-pending",
+     "validation": [
+      {
+       "claim_id": "PROJ-alpha/c003",
+       "evidence_confidence": "test-proven",
+       "statement": "Synthetic validation for Alpha."
+      }
+     ]
+    },
+    "PROJ-beta": {
+     "canonical_name": "Beta",
+     "category": "project",
+     "confidentiality": "public",
+     "dates": {
+      "end": "2026-02-10",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Beta",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-beta/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "Synthetic contribution one for Beta."
+      },
+      {
+       "claim_id": "PROJ-beta/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Beta."
+      }
+     ],
+     "record_id": "PROJ-beta",
+     "results": [],
+     "scale": {
+      "commits": 12
+     },
+     "status": "completed-result-pending",
+     "validation": [
+      {
+       "claim_id": "PROJ-beta/c003",
+       "evidence_confidence": "test-proven",
+       "statement": "Synthetic validation for Beta."
+      }
+     ]
+    }
+   },
+   "registry": {
+    "bullets": [
+     {
+      "approval_evidence": {
+       "kind": "user-message",
+       "recorded_by": "user",
+       "reference": "synthetic 2026-12-01"
+      },
+      "approval_id": "APR-0001",
+      "approved_on": "2026-12-01",
+      "authorship": "agent",
+      "kind": "project_bullet",
+      "record_id": "PROJ-alpha",
+      "source_claims": [
+       {
+        "claim_id": "PROJ-alpha/c001",
+        "statement_sha256": "3924ca4edf4d1539ef6f99b37493b076e24f48268aac337592168939833cfd0a"
+       },
+       {
+        "claim_id": "PROJ-alpha/c002",
+        "statement_sha256": "fffb9d0eefafcc9a0bc1b81ac80f47126d09d26143e005142e898f083394a8d2"
+       }
+      ],
+      "source_fields": [
+       {
+        "path": "ownership_boundary",
+        "value_sha256": "0231c7ad81ab1a80e43476b4ff8fa4721b063840758bc37f34d1cf8af88cb2bc"
+       },
+       {
+        "path": "status",
+        "value_sha256": "64a35df043b5f94815d6632d12342dfc1597563a977df386a7cb5dbb8204efc6"
+       },
+       {
+        "path": "maturity",
+        "value_sha256": "216b3be9a33a8a29b834a531c25530d046037e1fdb96f306fb27b8ab7067104f"
+       },
+       {
+        "path": "impact.externally_demonstrated",
+        "value_sha256": "f31334156d7e5209dfc90f4f42f19e829fa93f75741665019395b045576b09a5"
+       },
+       {
+        "path": "scale.commits",
+        "value_sha256": "44d15d0c59bc9e7a48560f2e1e322c62982b88507be53578294452a2d590cbc0"
+       }
+      ],
+      "status": "approved",
+      "text": "Supported a synthetic build; did not lead it.",
+      "text_sha256": "1d4e964e9cb03ae30d72c5466873f2e3b129d54b360b3de4cf3761e9c8fdb384"
+     }
+    ],
+    "entry_labels": [
+     {
+      "approval_evidence": {
+       "kind": "user-message",
+       "recorded_by": "user",
+       "reference": "synthetic 2026-12-01"
+      },
+      "approval_id": "APR-0002",
+      "approved_on": "2026-12-01",
+      "as_of": "2026-12-01",
+      "date_basis": "engagement-period",
+      "dates": {
+       "end": "2026-02",
+       "start": "2026-01"
+      },
+      "organization": "Synthetic Org Alpha",
+      "record_id": "PROJ-alpha",
+      "section": "projects",
+      "source_fields": [
+       {
+        "path": "category",
+        "value_sha256": "237761126f08cb64a1b3c1cec997c421ca10c4dedbda4647b6dbf5792478e6e1"
+       },
+       {
+        "path": "organization",
+        "value_sha256": "902a0b305ea79b74dcc63244b32e8181ef28d87a6d6eb55db7601b9c6d0bee89"
+       },
+       {
+        "path": "dates",
+        "value_sha256": "bdc6e200c6db330f40d927181a7c350bbf1051d71cd3a017012bbd44f07683e7"
+       }
+      ],
+      "status": "approved",
+      "title": "Synthetic Project Lead"
+     }
+    ],
+    "registry_version": 1
+   },
+   "schema_valid": false
+  },
+  {
+   "name": "agent transcription approved (schema)",
+   "problems": null,
+   "records": {
+    "PROJ-alpha": {
+     "canonical_name": "Alpha",
+     "category": "project",
+     "confidentiality": "public",
+     "dates": {
+      "end": "2026-02-10",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Alpha",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-alpha/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "Synthetic contribution one for Alpha."
+      },
+      {
+       "claim_id": "PROJ-alpha/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Alpha."
+      }
+     ],
+     "record_id": "PROJ-alpha",
+     "results": [],
+     "scale": {
+      "commits": 12
+     },
+     "status": "completed-result-pending",
+     "validation": [
+      {
+       "claim_id": "PROJ-alpha/c003",
+       "evidence_confidence": "test-proven",
+       "statement": "Synthetic validation for Alpha."
+      }
+     ]
+    },
+    "PROJ-beta": {
+     "canonical_name": "Beta",
+     "category": "project",
+     "confidentiality": "public",
+     "dates": {
+      "end": "2026-02-10",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Beta",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-beta/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "Synthetic contribution one for Beta."
+      },
+      {
+       "claim_id": "PROJ-beta/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Beta."
+      }
+     ],
+     "record_id": "PROJ-beta",
+     "results": [],
+     "scale": {
+      "commits": 12
+     },
+     "status": "completed-result-pending",
+     "validation": [
+      {
+       "claim_id": "PROJ-beta/c003",
+       "evidence_confidence": "test-proven",
+       "statement": "Synthetic validation for Beta."
+      }
+     ]
+    }
+   },
+   "registry": {
+    "bullets": [
+     {
+      "approval_evidence": {
+       "kind": "user-message",
+       "recorded_by": "agent-transcription",
+       "reference": "synthetic 2026-12-01"
+      },
+      "approval_id": "APR-0001",
+      "approved_on": "2026-12-01",
+      "authorship": "user-written",
+      "kind": "project_bullet",
+      "record_id": "PROJ-alpha",
+      "source_claims": [
+       {
+        "claim_id": "PROJ-alpha/c001",
+        "statement_sha256": "3924ca4edf4d1539ef6f99b37493b076e24f48268aac337592168939833cfd0a"
+       },
+       {
+        "claim_id": "PROJ-alpha/c002",
+        "statement_sha256": "fffb9d0eefafcc9a0bc1b81ac80f47126d09d26143e005142e898f083394a8d2"
+       }
+      ],
+      "source_fields": [
+       {
+        "path": "ownership_boundary",
+        "value_sha256": "0231c7ad81ab1a80e43476b4ff8fa4721b063840758bc37f34d1cf8af88cb2bc"
+       },
+       {
+        "path": "status",
+        "value_sha256": "64a35df043b5f94815d6632d12342dfc1597563a977df386a7cb5dbb8204efc6"
+       },
+       {
+        "path": "maturity",
+        "value_sha256": "216b3be9a33a8a29b834a531c25530d046037e1fdb96f306fb27b8ab7067104f"
+       },
+       {
+        "path": "impact.externally_demonstrated",
+        "value_sha256": "f31334156d7e5209dfc90f4f42f19e829fa93f75741665019395b045576b09a5"
+       },
+       {
+        "path": "scale.commits",
+        "value_sha256": "44d15d0c59bc9e7a48560f2e1e322c62982b88507be53578294452a2d590cbc0"
+       }
+      ],
+      "status": "approved",
+      "text": "Supported a synthetic build; did not lead it.",
+      "text_sha256": "1d4e964e9cb03ae30d72c5466873f2e3b129d54b360b3de4cf3761e9c8fdb384"
+     }
+    ],
+    "entry_labels": [
+     {
+      "approval_evidence": {
+       "kind": "user-message",
+       "recorded_by": "user",
+       "reference": "synthetic 2026-12-01"
+      },
+      "approval_id": "APR-0002",
+      "approved_on": "2026-12-01",
+      "as_of": "2026-12-01",
+      "date_basis": "engagement-period",
+      "dates": {
+       "end": "2026-02",
+       "start": "2026-01"
+      },
+      "organization": "Synthetic Org Alpha",
+      "record_id": "PROJ-alpha",
+      "section": "projects",
+      "source_fields": [
+       {
+        "path": "category",
+        "value_sha256": "237761126f08cb64a1b3c1cec997c421ca10c4dedbda4647b6dbf5792478e6e1"
+       },
+       {
+        "path": "organization",
+        "value_sha256": "902a0b305ea79b74dcc63244b32e8181ef28d87a6d6eb55db7601b9c6d0bee89"
+       },
+       {
+        "path": "dates",
+        "value_sha256": "bdc6e200c6db330f40d927181a7c350bbf1051d71cd3a017012bbd44f07683e7"
+       }
+      ],
+      "status": "approved",
+      "title": "Synthetic Project Lead"
+     }
+    ],
+    "registry_version": 1
+   },
+   "schema_valid": false
+  },
+  {
+   "name": "padded text (schema)",
+   "problems": null,
+   "records": {
+    "PROJ-alpha": {
+     "canonical_name": "Alpha",
+     "category": "project",
+     "confidentiality": "public",
+     "dates": {
+      "end": "2026-02-10",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Alpha",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-alpha/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "Synthetic contribution one for Alpha."
+      },
+      {
+       "claim_id": "PROJ-alpha/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Alpha."
+      }
+     ],
+     "record_id": "PROJ-alpha",
+     "results": [],
+     "scale": {
+      "commits": 12
+     },
+     "status": "completed-result-pending",
+     "validation": [
+      {
+       "claim_id": "PROJ-alpha/c003",
+       "evidence_confidence": "test-proven",
+       "statement": "Synthetic validation for Alpha."
+      }
+     ]
+    },
+    "PROJ-beta": {
+     "canonical_name": "Beta",
+     "category": "project",
+     "confidentiality": "public",
+     "dates": {
+      "end": "2026-02-10",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Beta",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-beta/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "Synthetic contribution one for Beta."
+      },
+      {
+       "claim_id": "PROJ-beta/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Beta."
+      }
+     ],
+     "record_id": "PROJ-beta",
+     "results": [],
+     "scale": {
+      "commits": 12
+     },
+     "status": "completed-result-pending",
+     "validation": [
+      {
+       "claim_id": "PROJ-beta/c003",
+       "evidence_confidence": "test-proven",
+       "statement": "Synthetic validation for Beta."
+      }
+     ]
+    }
+   },
+   "registry": {
+    "bullets": [
+     {
+      "approval_evidence": {
+       "kind": "user-message",
+       "recorded_by": "user",
+       "reference": "synthetic 2026-12-01"
+      },
+      "approval_id": "APR-0001",
+      "approved_on": "2026-12-01",
+      "authorship": "user-written",
+      "kind": "project_bullet",
+      "record_id": "PROJ-alpha",
+      "source_claims": [
+       {
+        "claim_id": "PROJ-alpha/c001",
+        "statement_sha256": "3924ca4edf4d1539ef6f99b37493b076e24f48268aac337592168939833cfd0a"
+       },
+       {
+        "claim_id": "PROJ-alpha/c002",
+        "statement_sha256": "fffb9d0eefafcc9a0bc1b81ac80f47126d09d26143e005142e898f083394a8d2"
+       }
+      ],
+      "source_fields": [
+       {
+        "path": "ownership_boundary",
+        "value_sha256": "0231c7ad81ab1a80e43476b4ff8fa4721b063840758bc37f34d1cf8af88cb2bc"
+       },
+       {
+        "path": "status",
+        "value_sha256": "64a35df043b5f94815d6632d12342dfc1597563a977df386a7cb5dbb8204efc6"
+       },
+       {
+        "path": "maturity",
+        "value_sha256": "216b3be9a33a8a29b834a531c25530d046037e1fdb96f306fb27b8ab7067104f"
+       },
+       {
+        "path": "impact.externally_demonstrated",
+        "value_sha256": "f31334156d7e5209dfc90f4f42f19e829fa93f75741665019395b045576b09a5"
+       },
+       {
+        "path": "scale.commits",
+        "value_sha256": "44d15d0c59bc9e7a48560f2e1e322c62982b88507be53578294452a2d590cbc0"
+       }
+      ],
+      "status": "approved",
+      "text": " padded",
+      "text_sha256": "2278d45442fc82e45013b7819daab27ad7bc0a389edc2e02c3a2794473cd4b46"
+     }
+    ],
+    "entry_labels": [
+     {
+      "approval_evidence": {
+       "kind": "user-message",
+       "recorded_by": "user",
+       "reference": "synthetic 2026-12-01"
+      },
+      "approval_id": "APR-0002",
+      "approved_on": "2026-12-01",
+      "as_of": "2026-12-01",
+      "date_basis": "engagement-period",
+      "dates": {
+       "end": "2026-02",
+       "start": "2026-01"
+      },
+      "organization": "Synthetic Org Alpha",
+      "record_id": "PROJ-alpha",
+      "section": "projects",
+      "source_fields": [
+       {
+        "path": "category",
+        "value_sha256": "237761126f08cb64a1b3c1cec997c421ca10c4dedbda4647b6dbf5792478e6e1"
+       },
+       {
+        "path": "organization",
+        "value_sha256": "902a0b305ea79b74dcc63244b32e8181ef28d87a6d6eb55db7601b9c6d0bee89"
+       },
+       {
+        "path": "dates",
+        "value_sha256": "bdc6e200c6db330f40d927181a7c350bbf1051d71cd3a017012bbd44f07683e7"
+       }
+      ],
+      "status": "approved",
+      "title": "Synthetic Project Lead"
+     }
+    ],
+    "registry_version": 1
+   },
+   "schema_valid": false
+  },
+  {
+   "name": "revoked",
+   "problems": [],
+   "records": {
+    "PROJ-alpha": {
+     "canonical_name": "Alpha",
+     "category": "project",
+     "confidentiality": "public",
+     "dates": {
+      "end": "2026-02-10",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Alpha",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-alpha/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "Synthetic contribution one for Alpha."
+      },
+      {
+       "claim_id": "PROJ-alpha/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Alpha."
+      }
+     ],
+     "record_id": "PROJ-alpha",
+     "results": [],
+     "scale": {
+      "commits": 12
+     },
+     "status": "completed-result-pending",
+     "validation": [
+      {
+       "claim_id": "PROJ-alpha/c003",
+       "evidence_confidence": "test-proven",
+       "statement": "Synthetic validation for Alpha."
+      }
+     ]
+    },
+    "PROJ-beta": {
+     "canonical_name": "Beta",
+     "category": "project",
+     "confidentiality": "public",
+     "dates": {
+      "end": "2026-02-10",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Beta",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-beta/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "Synthetic contribution one for Beta."
+      },
+      {
+       "claim_id": "PROJ-beta/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Beta."
+      }
+     ],
+     "record_id": "PROJ-beta",
+     "results": [],
+     "scale": {
+      "commits": 12
+     },
+     "status": "completed-result-pending",
+     "validation": [
+      {
+       "claim_id": "PROJ-beta/c003",
+       "evidence_confidence": "test-proven",
+       "statement": "Synthetic validation for Beta."
+      }
+     ]
+    }
+   },
+   "registry": {
+    "bullets": [
+     {
+      "approval_evidence": {
+       "kind": "user-message",
+       "recorded_by": "user",
+       "reference": "synthetic 2026-12-01"
+      },
+      "approval_id": "APR-0001",
+      "approved_on": "2026-12-01",
+      "authorship": "user-written",
+      "kind": "project_bullet",
+      "record_id": "PROJ-alpha",
+      "revocation_reason": "synthetic",
+      "revoked_on": "2026-12-02",
+      "source_claims": [
+       {
+        "claim_id": "PROJ-alpha/c001",
+        "statement_sha256": "3924ca4edf4d1539ef6f99b37493b076e24f48268aac337592168939833cfd0a"
+       },
+       {
+        "claim_id": "PROJ-alpha/c002",
+        "statement_sha256": "fffb9d0eefafcc9a0bc1b81ac80f47126d09d26143e005142e898f083394a8d2"
+       }
+      ],
+      "source_fields": [
+       {
+        "path": "ownership_boundary",
+        "value_sha256": "0231c7ad81ab1a80e43476b4ff8fa4721b063840758bc37f34d1cf8af88cb2bc"
+       },
+       {
+        "path": "status",
+        "value_sha256": "64a35df043b5f94815d6632d12342dfc1597563a977df386a7cb5dbb8204efc6"
+       },
+       {
+        "path": "maturity",
+        "value_sha256": "216b3be9a33a8a29b834a531c25530d046037e1fdb96f306fb27b8ab7067104f"
+       },
+       {
+        "path": "impact.externally_demonstrated",
+        "value_sha256": "f31334156d7e5209dfc90f4f42f19e829fa93f75741665019395b045576b09a5"
+       },
+       {
+        "path": "scale.commits",
+        "value_sha256": "44d15d0c59bc9e7a48560f2e1e322c62982b88507be53578294452a2d590cbc0"
+       }
+      ],
+      "status": "revoked",
+      "text": "Supported a synthetic build; did not lead it.",
+      "text_sha256": "1d4e964e9cb03ae30d72c5466873f2e3b129d54b360b3de4cf3761e9c8fdb384"
+     }
+    ],
+    "entry_labels": [
+     {
+      "approval_evidence": {
+       "kind": "user-message",
+       "recorded_by": "user",
+       "reference": "synthetic 2026-12-01"
+      },
+      "approval_id": "APR-0002",
+      "approved_on": "2026-12-01",
+      "as_of": "2026-12-01",
+      "date_basis": "engagement-period",
+      "dates": {
+       "end": "2026-02",
+       "start": "2026-01"
+      },
+      "organization": "Synthetic Org Alpha",
+      "record_id": "PROJ-alpha",
+      "section": "projects",
+      "source_fields": [
+       {
+        "path": "category",
+        "value_sha256": "237761126f08cb64a1b3c1cec997c421ca10c4dedbda4647b6dbf5792478e6e1"
+       },
+       {
+        "path": "organization",
+        "value_sha256": "902a0b305ea79b74dcc63244b32e8181ef28d87a6d6eb55db7601b9c6d0bee89"
+       },
+       {
+        "path": "dates",
+        "value_sha256": "bdc6e200c6db330f40d927181a7c350bbf1051d71cd3a017012bbd44f07683e7"
+       }
+      ],
+      "status": "approved",
+      "title": "Synthetic Project Lead"
+     }
+    ],
+    "registry_version": 1
+   },
+   "schema_valid": true
+  },
+  {
+   "name": "revoked ignores staleness",
+   "problems": [],
+   "records": {
+    "PROJ-alpha": {
+     "canonical_name": "Alpha",
+     "category": "project",
+     "confidentiality": "public",
+     "dates": {
+      "end": "2026-02-10",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Alpha",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-alpha/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "Synthetic contribution one for Alpha."
+      },
+      {
+       "claim_id": "PROJ-alpha/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Alpha."
+      }
+     ],
+     "record_id": "PROJ-alpha",
+     "results": [],
+     "scale": {
+      "commits": 99
+     },
+     "status": "completed-result-pending",
+     "validation": [
+      {
+       "claim_id": "PROJ-alpha/c003",
+       "evidence_confidence": "test-proven",
+       "statement": "Synthetic validation for Alpha."
+      }
+     ]
+    },
+    "PROJ-beta": {
+     "canonical_name": "Beta",
+     "category": "project",
+     "confidentiality": "public",
+     "dates": {
+      "end": "2026-02-10",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Beta",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-beta/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "Synthetic contribution one for Beta."
+      },
+      {
+       "claim_id": "PROJ-beta/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Beta."
+      }
+     ],
+     "record_id": "PROJ-beta",
+     "results": [],
+     "scale": {
+      "commits": 12
+     },
+     "status": "completed-result-pending",
+     "validation": [
+      {
+       "claim_id": "PROJ-beta/c003",
+       "evidence_confidence": "test-proven",
+       "statement": "Synthetic validation for Beta."
+      }
+     ]
+    }
+   },
+   "registry": {
+    "bullets": [
+     {
+      "approval_evidence": {
+       "kind": "user-message",
+       "recorded_by": "user",
+       "reference": "synthetic 2026-12-01"
+      },
+      "approval_id": "APR-0001",
+      "approved_on": "2026-12-01",
+      "authorship": "user-written",
+      "kind": "project_bullet",
+      "record_id": "PROJ-alpha",
+      "revocation_reason": "synthetic",
+      "revoked_on": "2026-12-02",
+      "source_claims": [
+       {
+        "claim_id": "PROJ-alpha/c001",
+        "statement_sha256": "3924ca4edf4d1539ef6f99b37493b076e24f48268aac337592168939833cfd0a"
+       },
+       {
+        "claim_id": "PROJ-alpha/c002",
+        "statement_sha256": "fffb9d0eefafcc9a0bc1b81ac80f47126d09d26143e005142e898f083394a8d2"
+       }
+      ],
+      "source_fields": [
+       {
+        "path": "ownership_boundary",
+        "value_sha256": "0231c7ad81ab1a80e43476b4ff8fa4721b063840758bc37f34d1cf8af88cb2bc"
+       },
+       {
+        "path": "status",
+        "value_sha256": "64a35df043b5f94815d6632d12342dfc1597563a977df386a7cb5dbb8204efc6"
+       },
+       {
+        "path": "maturity",
+        "value_sha256": "216b3be9a33a8a29b834a531c25530d046037e1fdb96f306fb27b8ab7067104f"
+       },
+       {
+        "path": "impact.externally_demonstrated",
+        "value_sha256": "f31334156d7e5209dfc90f4f42f19e829fa93f75741665019395b045576b09a5"
+       },
+       {
+        "path": "scale.commits",
+        "value_sha256": "44d15d0c59bc9e7a48560f2e1e322c62982b88507be53578294452a2d590cbc0"
+       }
+      ],
+      "status": "revoked",
+      "text": "Supported a synthetic build; did not lead it.",
+      "text_sha256": "1d4e964e9cb03ae30d72c5466873f2e3b129d54b360b3de4cf3761e9c8fdb384"
+     }
+    ],
+    "entry_labels": [
+     {
+      "approval_evidence": {
+       "kind": "user-message",
+       "recorded_by": "user",
+       "reference": "synthetic 2026-12-01"
+      },
+      "approval_id": "APR-0002",
+      "approved_on": "2026-12-01",
+      "as_of": "2026-12-01",
+      "date_basis": "engagement-period",
+      "dates": {
+       "end": "2026-02",
+       "start": "2026-01"
+      },
+      "organization": "Synthetic Org Alpha",
+      "record_id": "PROJ-alpha",
+      "section": "projects",
+      "source_fields": [
+       {
+        "path": "category",
+        "value_sha256": "237761126f08cb64a1b3c1cec997c421ca10c4dedbda4647b6dbf5792478e6e1"
+       },
+       {
+        "path": "organization",
+        "value_sha256": "902a0b305ea79b74dcc63244b32e8181ef28d87a6d6eb55db7601b9c6d0bee89"
+       },
+       {
+        "path": "dates",
+        "value_sha256": "bdc6e200c6db330f40d927181a7c350bbf1051d71cd3a017012bbd44f07683e7"
+       }
+      ],
+      "status": "approved",
+      "title": "Synthetic Project Lead"
+     }
+    ],
+    "registry_version": 1
+   },
+   "schema_valid": true
+  },
+  {
+   "name": "valid supersession",
+   "problems": [],
+   "records": {
+    "PROJ-alpha": {
+     "canonical_name": "Alpha",
+     "category": "project",
+     "confidentiality": "public",
+     "dates": {
+      "end": "2026-02-10",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Alpha",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-alpha/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "Synthetic contribution one for Alpha."
+      },
+      {
+       "claim_id": "PROJ-alpha/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Alpha."
+      }
+     ],
+     "record_id": "PROJ-alpha",
+     "results": [],
+     "scale": {
+      "commits": 12
+     },
+     "status": "completed-result-pending",
+     "validation": [
+      {
+       "claim_id": "PROJ-alpha/c003",
+       "evidence_confidence": "test-proven",
+       "statement": "Synthetic validation for Alpha."
+      }
+     ]
+    },
+    "PROJ-beta": {
+     "canonical_name": "Beta",
+     "category": "project",
+     "confidentiality": "public",
+     "dates": {
+      "end": "2026-02-10",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Beta",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-beta/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "Synthetic contribution one for Beta."
+      },
+      {
+       "claim_id": "PROJ-beta/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Beta."
+      }
+     ],
+     "record_id": "PROJ-beta",
+     "results": [],
+     "scale": {
+      "commits": 12
+     },
+     "status": "completed-result-pending",
+     "validation": [
+      {
+       "claim_id": "PROJ-beta/c003",
+       "evidence_confidence": "test-proven",
+       "statement": "Synthetic validation for Beta."
+      }
+     ]
+    }
+   },
+   "registry": {
+    "bullets": [
+     {
+      "approval_evidence": {
+       "kind": "user-message",
+       "recorded_by": "user",
+       "reference": "synthetic 2026-12-01"
+      },
+      "approval_id": "APR-0001",
+      "approved_on": "2026-12-01",
+      "authorship": "user-written",
+      "kind": "project_bullet",
+      "record_id": "PROJ-alpha",
+      "revocation_reason": "s",
+      "revoked_on": "2026-12-02",
+      "source_claims": [
+       {
+        "claim_id": "PROJ-alpha/c001",
+        "statement_sha256": "3924ca4edf4d1539ef6f99b37493b076e24f48268aac337592168939833cfd0a"
+       },
+       {
+        "claim_id": "PROJ-alpha/c002",
+        "statement_sha256": "fffb9d0eefafcc9a0bc1b81ac80f47126d09d26143e005142e898f083394a8d2"
+       }
+      ],
+      "source_fields": [
+       {
+        "path": "ownership_boundary",
+        "value_sha256": "0231c7ad81ab1a80e43476b4ff8fa4721b063840758bc37f34d1cf8af88cb2bc"
+       },
+       {
+        "path": "status",
+        "value_sha256": "64a35df043b5f94815d6632d12342dfc1597563a977df386a7cb5dbb8204efc6"
+       },
+       {
+        "path": "maturity",
+        "value_sha256": "216b3be9a33a8a29b834a531c25530d046037e1fdb96f306fb27b8ab7067104f"
+       },
+       {
+        "path": "impact.externally_demonstrated",
+        "value_sha256": "f31334156d7e5209dfc90f4f42f19e829fa93f75741665019395b045576b09a5"
+       },
+       {
+        "path": "scale.commits",
+        "value_sha256": "44d15d0c59bc9e7a48560f2e1e322c62982b88507be53578294452a2d590cbc0"
+       }
+      ],
+      "status": "revoked",
+      "text": "Supported a synthetic build; did not lead it.",
+      "text_sha256": "1d4e964e9cb03ae30d72c5466873f2e3b129d54b360b3de4cf3761e9c8fdb384"
+     },
+     {
+      "approval_evidence": {
+       "kind": "user-message",
+       "recorded_by": "user",
+       "reference": "synthetic 2026-12-01"
+      },
+      "approval_id": "APR-0004",
+      "approved_on": "2026-12-03",
+      "authorship": "user-written",
+      "kind": "project_bullet",
+      "record_id": "PROJ-alpha",
+      "source_claims": [
+       {
+        "claim_id": "PROJ-alpha/c001",
+        "statement_sha256": "3924ca4edf4d1539ef6f99b37493b076e24f48268aac337592168939833cfd0a"
+       },
+       {
+        "claim_id": "PROJ-alpha/c002",
+        "statement_sha256": "fffb9d0eefafcc9a0bc1b81ac80f47126d09d26143e005142e898f083394a8d2"
+       }
+      ],
+      "source_fields": [
+       {
+        "path": "ownership_boundary",
+        "value_sha256": "0231c7ad81ab1a80e43476b4ff8fa4721b063840758bc37f34d1cf8af88cb2bc"
+       },
+       {
+        "path": "status",
+        "value_sha256": "64a35df043b5f94815d6632d12342dfc1597563a977df386a7cb5dbb8204efc6"
+       },
+       {
+        "path": "maturity",
+        "value_sha256": "216b3be9a33a8a29b834a531c25530d046037e1fdb96f306fb27b8ab7067104f"
+       },
+       {
+        "path": "impact.externally_demonstrated",
+        "value_sha256": "f31334156d7e5209dfc90f4f42f19e829fa93f75741665019395b045576b09a5"
+       },
+       {
+        "path": "scale.commits",
+        "value_sha256": "44d15d0c59bc9e7a48560f2e1e322c62982b88507be53578294452a2d590cbc0"
+       }
+      ],
+      "status": "approved",
+      "supersedes": "APR-0001",
+      "text": "Supported a synthetic build; did not lead it.",
+      "text_sha256": "1d4e964e9cb03ae30d72c5466873f2e3b129d54b360b3de4cf3761e9c8fdb384"
+     }
+    ],
+    "entry_labels": [
+     {
+      "approval_evidence": {
+       "kind": "user-message",
+       "recorded_by": "user",
+       "reference": "synthetic 2026-12-01"
+      },
+      "approval_id": "APR-0002",
+      "approved_on": "2026-12-01",
+      "as_of": "2026-12-01",
+      "date_basis": "engagement-period",
+      "dates": {
+       "end": "2026-02",
+       "start": "2026-01"
+      },
+      "organization": "Synthetic Org Alpha",
+      "record_id": "PROJ-alpha",
+      "section": "projects",
+      "source_fields": [
+       {
+        "path": "category",
+        "value_sha256": "237761126f08cb64a1b3c1cec997c421ca10c4dedbda4647b6dbf5792478e6e1"
+       },
+       {
+        "path": "organization",
+        "value_sha256": "902a0b305ea79b74dcc63244b32e8181ef28d87a6d6eb55db7601b9c6d0bee89"
+       },
+       {
+        "path": "dates",
+        "value_sha256": "bdc6e200c6db330f40d927181a7c350bbf1051d71cd3a017012bbd44f07683e7"
+       }
+      ],
+      "status": "approved",
+      "title": "Synthetic Project Lead"
+     }
+    ],
+    "registry_version": 1
+   },
+   "schema_valid": true
+  },
+  {
+   "name": "supersede unrevoked",
+   "problems": [
+    "APR-0004: supersedes APR-0001, which is not revoked"
+   ],
+   "records": {
+    "PROJ-alpha": {
+     "canonical_name": "Alpha",
+     "category": "project",
+     "confidentiality": "public",
+     "dates": {
+      "end": "2026-02-10",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Alpha",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-alpha/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "Synthetic contribution one for Alpha."
+      },
+      {
+       "claim_id": "PROJ-alpha/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Alpha."
+      }
+     ],
+     "record_id": "PROJ-alpha",
+     "results": [],
+     "scale": {
+      "commits": 12
+     },
+     "status": "completed-result-pending",
+     "validation": [
+      {
+       "claim_id": "PROJ-alpha/c003",
+       "evidence_confidence": "test-proven",
+       "statement": "Synthetic validation for Alpha."
+      }
+     ]
+    },
+    "PROJ-beta": {
+     "canonical_name": "Beta",
+     "category": "project",
+     "confidentiality": "public",
+     "dates": {
+      "end": "2026-02-10",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Beta",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-beta/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "Synthetic contribution one for Beta."
+      },
+      {
+       "claim_id": "PROJ-beta/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Beta."
+      }
+     ],
+     "record_id": "PROJ-beta",
+     "results": [],
+     "scale": {
+      "commits": 12
+     },
+     "status": "completed-result-pending",
+     "validation": [
+      {
+       "claim_id": "PROJ-beta/c003",
+       "evidence_confidence": "test-proven",
+       "statement": "Synthetic validation for Beta."
+      }
+     ]
+    }
+   },
+   "registry": {
+    "bullets": [
+     {
+      "approval_evidence": {
+       "kind": "user-message",
+       "recorded_by": "user",
+       "reference": "synthetic 2026-12-01"
+      },
+      "approval_id": "APR-0001",
+      "approved_on": "2026-12-01",
+      "authorship": "user-written",
+      "kind": "project_bullet",
+      "record_id": "PROJ-alpha",
+      "source_claims": [
+       {
+        "claim_id": "PROJ-alpha/c001",
+        "statement_sha256": "3924ca4edf4d1539ef6f99b37493b076e24f48268aac337592168939833cfd0a"
+       },
+       {
+        "claim_id": "PROJ-alpha/c002",
+        "statement_sha256": "fffb9d0eefafcc9a0bc1b81ac80f47126d09d26143e005142e898f083394a8d2"
+       }
+      ],
+      "source_fields": [
+       {
+        "path": "ownership_boundary",
+        "value_sha256": "0231c7ad81ab1a80e43476b4ff8fa4721b063840758bc37f34d1cf8af88cb2bc"
+       },
+       {
+        "path": "status",
+        "value_sha256": "64a35df043b5f94815d6632d12342dfc1597563a977df386a7cb5dbb8204efc6"
+       },
+       {
+        "path": "maturity",
+        "value_sha256": "216b3be9a33a8a29b834a531c25530d046037e1fdb96f306fb27b8ab7067104f"
+       },
+       {
+        "path": "impact.externally_demonstrated",
+        "value_sha256": "f31334156d7e5209dfc90f4f42f19e829fa93f75741665019395b045576b09a5"
+       },
+       {
+        "path": "scale.commits",
+        "value_sha256": "44d15d0c59bc9e7a48560f2e1e322c62982b88507be53578294452a2d590cbc0"
+       }
+      ],
+      "status": "approved",
+      "text": "Supported a synthetic build; did not lead it.",
+      "text_sha256": "1d4e964e9cb03ae30d72c5466873f2e3b129d54b360b3de4cf3761e9c8fdb384"
+     },
+     {
+      "approval_evidence": {
+       "kind": "user-message",
+       "recorded_by": "user",
+       "reference": "synthetic 2026-12-01"
+      },
+      "approval_id": "APR-0004",
+      "approved_on": "2026-12-03",
+      "authorship": "user-written",
+      "kind": "project_bullet",
+      "record_id": "PROJ-alpha",
+      "source_claims": [
+       {
+        "claim_id": "PROJ-alpha/c001",
+        "statement_sha256": "3924ca4edf4d1539ef6f99b37493b076e24f48268aac337592168939833cfd0a"
+       },
+       {
+        "claim_id": "PROJ-alpha/c002",
+        "statement_sha256": "fffb9d0eefafcc9a0bc1b81ac80f47126d09d26143e005142e898f083394a8d2"
+       }
+      ],
+      "source_fields": [
+       {
+        "path": "ownership_boundary",
+        "value_sha256": "0231c7ad81ab1a80e43476b4ff8fa4721b063840758bc37f34d1cf8af88cb2bc"
+       },
+       {
+        "path": "status",
+        "value_sha256": "64a35df043b5f94815d6632d12342dfc1597563a977df386a7cb5dbb8204efc6"
+       },
+       {
+        "path": "maturity",
+        "value_sha256": "216b3be9a33a8a29b834a531c25530d046037e1fdb96f306fb27b8ab7067104f"
+       },
+       {
+        "path": "impact.externally_demonstrated",
+        "value_sha256": "f31334156d7e5209dfc90f4f42f19e829fa93f75741665019395b045576b09a5"
+       },
+       {
+        "path": "scale.commits",
+        "value_sha256": "44d15d0c59bc9e7a48560f2e1e322c62982b88507be53578294452a2d590cbc0"
+       }
+      ],
+      "status": "approved",
+      "supersedes": "APR-0001",
+      "text": "Supported a synthetic build; did not lead it.",
+      "text_sha256": "1d4e964e9cb03ae30d72c5466873f2e3b129d54b360b3de4cf3761e9c8fdb384"
+     }
+    ],
+    "entry_labels": [
+     {
+      "approval_evidence": {
+       "kind": "user-message",
+       "recorded_by": "user",
+       "reference": "synthetic 2026-12-01"
+      },
+      "approval_id": "APR-0002",
+      "approved_on": "2026-12-01",
+      "as_of": "2026-12-01",
+      "date_basis": "engagement-period",
+      "dates": {
+       "end": "2026-02",
+       "start": "2026-01"
+      },
+      "organization": "Synthetic Org Alpha",
+      "record_id": "PROJ-alpha",
+      "section": "projects",
+      "source_fields": [
+       {
+        "path": "category",
+        "value_sha256": "237761126f08cb64a1b3c1cec997c421ca10c4dedbda4647b6dbf5792478e6e1"
+       },
+       {
+        "path": "organization",
+        "value_sha256": "902a0b305ea79b74dcc63244b32e8181ef28d87a6d6eb55db7601b9c6d0bee89"
+       },
+       {
+        "path": "dates",
+        "value_sha256": "bdc6e200c6db330f40d927181a7c350bbf1051d71cd3a017012bbd44f07683e7"
+       }
+      ],
+      "status": "approved",
+      "title": "Synthetic Project Lead"
+     }
+    ],
+    "registry_version": 1
+   },
+   "schema_valid": true
+  },
+  {
+   "name": "bullet moved to another pilot record",
+   "problems": [
+    "APR-0001: PROJ-alpha/c001 belongs to PROJ-alpha, not PROJ-beta",
+    "APR-0001: PROJ-alpha/c002 belongs to PROJ-alpha, not PROJ-beta"
+   ],
+   "records": {
+    "PROJ-alpha": {
+     "canonical_name": "Alpha",
+     "category": "project",
+     "confidentiality": "public",
+     "dates": {
+      "end": "2026-02-10",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Alpha",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-alpha/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "Synthetic contribution one for Alpha."
+      },
+      {
+       "claim_id": "PROJ-alpha/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Alpha."
+      }
+     ],
+     "record_id": "PROJ-alpha",
+     "results": [],
+     "scale": {
+      "commits": 12
+     },
+     "status": "completed-result-pending",
+     "validation": [
+      {
+       "claim_id": "PROJ-alpha/c003",
+       "evidence_confidence": "test-proven",
+       "statement": "Synthetic validation for Alpha."
+      }
+     ]
+    },
+    "PROJ-beta": {
+     "canonical_name": "Beta",
+     "category": "project",
+     "confidentiality": "public",
+     "dates": {
+      "end": "2026-02-10",
+      "start": "2026-01-05"
+     },
+     "impact": {
+      "externally_demonstrated": false
+     },
+     "maturity": "tested",
+     "organization": "Synthetic Org Beta",
+     "ownership_boundary": "directed",
+     "personal_contributions": [
+      {
+       "claim_id": "PROJ-beta/c001",
+       "evidence_confidence": "commit-proven",
+       "statement": "Synthetic contribution one for Beta."
+      },
+      {
+       "claim_id": "PROJ-beta/c002",
+       "evidence_confidence": "firsthand",
+       "statement": "Synthetic contribution two for Beta."
+      }
+     ],
+     "record_id": "PROJ-beta",
+     "results": [],
+     "scale": {
+      "commits": 12
+     },
+     "status": "completed-result-pending",
+     "validation": [
+      {
+       "claim_id": "PROJ-beta/c003",
+       "evidence_confidence": "test-proven",
+       "statement": "Synthetic validation for Beta."
+      }
+     ]
+    }
+   },
+   "registry": {
+    "bullets": [
+     {
+      "approval_evidence": {
+       "kind": "user-message",
+       "recorded_by": "user",
+       "reference": "synthetic 2026-12-01"
+      },
+      "approval_id": "APR-0001",
+      "approved_on": "2026-12-01",
+      "authorship": "user-written",
+      "kind": "project_bullet",
+      "record_id": "PROJ-beta",
+      "source_claims": [
+       {
+        "claim_id": "PROJ-alpha/c001",
+        "statement_sha256": "3924ca4edf4d1539ef6f99b37493b076e24f48268aac337592168939833cfd0a"
+       },
+       {
+        "claim_id": "PROJ-alpha/c002",
+        "statement_sha256": "fffb9d0eefafcc9a0bc1b81ac80f47126d09d26143e005142e898f083394a8d2"
+       }
+      ],
+      "source_fields": [
+       {
+        "path": "ownership_boundary",
+        "value_sha256": "0231c7ad81ab1a80e43476b4ff8fa4721b063840758bc37f34d1cf8af88cb2bc"
+       },
+       {
+        "path": "status",
+        "value_sha256": "64a35df043b5f94815d6632d12342dfc1597563a977df386a7cb5dbb8204efc6"
+       },
+       {
+        "path": "maturity",
+        "value_sha256": "216b3be9a33a8a29b834a531c25530d046037e1fdb96f306fb27b8ab7067104f"
+       },
+       {
+        "path": "impact.externally_demonstrated",
+        "value_sha256": "f31334156d7e5209dfc90f4f42f19e829fa93f75741665019395b045576b09a5"
+       },
+       {
+        "path": "scale.commits",
+        "value_sha256": "44d15d0c59bc9e7a48560f2e1e322c62982b88507be53578294452a2d590cbc0"
+       }
+      ],
+      "status": "approved",
+      "text": "Supported a synthetic build; did not lead it.",
+      "text_sha256": "1d4e964e9cb03ae30d72c5466873f2e3b129d54b360b3de4cf3761e9c8fdb384"
+     }
+    ],
+    "entry_labels": [
+     {
+      "approval_evidence": {
+       "kind": "user-message",
+       "recorded_by": "user",
+       "reference": "synthetic 2026-12-01"
+      },
+      "approval_id": "APR-0002",
+      "approved_on": "2026-12-01",
+      "as_of": "2026-12-01",
+      "date_basis": "engagement-period",
+      "dates": {
+       "end": "2026-02",
+       "start": "2026-01"
+      },
+      "organization": "Synthetic Org Alpha",
+      "record_id": "PROJ-alpha",
+      "section": "projects",
+      "source_fields": [
+       {
+        "path": "category",
+        "value_sha256": "237761126f08cb64a1b3c1cec997c421ca10c4dedbda4647b6dbf5792478e6e1"
+       },
+       {
+        "path": "organization",
+        "value_sha256": "902a0b305ea79b74dcc63244b32e8181ef28d87a6d6eb55db7601b9c6d0bee89"
+       },
+       {
+        "path": "dates",
+        "value_sha256": "bdc6e200c6db330f40d927181a7c350bbf1051d71cd3a017012bbd44f07683e7"
+       }
+      ],
+      "status": "approved",
+      "title": "Synthetic Project Lead"
+     }
+    ],
+    "registry_version": 1
+   },
+   "schema_valid": true
+  }
+ ],
+ "text_hashes": [
+  {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "text": ""
+  },
+  {
+   "sha256": "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+   "text": "x"
+  },
+  {
+   "sha256": "850f7dc43910ff890f8879c0ed26fe697c93a067ad93a7d50f466a7028a9bf4e",
+   "text": "café"
+  },
+  {
+   "sha256": "697affca60d5d0dc96f00aac4b2d833e3adc0708a4efd8b657acc4229f4449ef",
+   "text": "line\nbreak"
+  },
+  {
+   "sha256": "c5db20e64d86b693d8e312b379cfdd211311f63f3743831e6f4139344b39d762",
+   "text": "😀 emoji"
+  },
+  {
+   "sha256": "9835fa6bf4e20a9b9ea812506302e98982721a6cf8d2cae67af57129bf21ae90",
+   "text": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  }
+ ]
+}

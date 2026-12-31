@@ -1,0 +1,235 @@
+# CV Evidence Bank — Experience Record Schema (v0.1)
+#
+# One record per experience/project. Canonical records live in
+# records/<record_id>.yaml and conform to this schema.
+# BANK.md is GENERATED from these records and is never a source of truth.
+#
+# This is a documented schema (JSON Schema draft-07 expressed in YAML) with
+# inline comments.
+
+$schema: "http://json-schema.org/draft-07/schema#"
+title: ExperienceRecord
+type: object
+additionalProperties: false
+required:
+  - record_id
+  - canonical_name
+  - category
+  - status
+  - last_updated
+
+properties:
+  # --- Identity -----------------------------------------------------------
+  record_id:
+    type: string
+    description: >
+      Permanent, stable, unique ID. Format: CATEGORY-SLUG, e.g.
+      PROJ-example, EMP-example, CLUB-example. Must not change across
+      re-runs. Prevents duplicates and double-counting.
+    pattern: "^[A-Z]+-[a-z0-9-]+$"
+  canonical_name:
+    type: string
+    description: The one true name for this experience.
+  aliases:
+    type: array
+    description: Other names this experience has appeared under.
+    items: { type: string }
+
+  # --- Classification -----------------------------------------------------
+  organization:
+    type: string
+    description: University, employer, hackathon, club, etc.
+  category:
+    type: string
+    enum: [research, project, employment, teaching, leadership, service, award, presentation, education]
+  keywords:
+    type: array
+    items: { type: string }
+    description: ML, backend, DevOps, research, HCI, systems, etc.
+
+  # --- Timeline -----------------------------------------------------------
+  dates:
+    type: object
+    additionalProperties: false
+    properties:
+      start: { type: string, description: "ISO date or YYYY-MM or 'unknown'" }
+      end: { type: string, description: "ISO date, YYYY-MM, 'ongoing', or 'unknown'" }
+  status:
+    type: string
+    description: Controlled status taxonomy (see steering).
+    enum:
+      - ongoing-safe-to-mention
+      - ongoing-contribution-established-result-unknown
+      - ongoing-confidential-public-description-only
+      - proposed-no-implementation
+      - completed-result-pending
+      - completed-validated-result
+      - completed-null-or-negative-result
+      - needs-verification
+      - dormant
+  maturity:
+    type: string
+    description: Project maturity dimension.
+    enum: [proposed, implemented, tested, deployed, adopted]
+
+  # --- Substance ----------------------------------------------------------
+  objective:
+    type: string
+    description: What the work was actually trying to accomplish.
+  role:
+    type: object
+    additionalProperties: false
+    properties:
+      formal_title: { type: string }
+      actual_function: { type: string }
+  team:
+    type: array
+    description: PI, faculty, PhD mentors, teammates, coding agents.
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        name: { type: string }
+        relation: { type: string, description: "PI / mentor / teammate / coding-agent / etc." }
+  personal_contributions:
+    type: array
+    description: Exactly what the user personally did. Each item is a claim.
+    items: { $ref: "#/definitions/claim" }
+  methods:
+    type: array
+    description: Languages, frameworks, ML methods, statistics, infrastructure.
+    items: { type: string }
+  scale:
+    type: object
+    description: Samples, experiments, users, attendees, tests, datasets, models, team size.
+    additionalProperties: true
+  validation:
+    type: array
+    description: Tests, baselines, controls, evaluation methods.
+    items: { $ref: "#/definitions/claim" }
+  results:
+    type: array
+    description: Positive, negative, null, or inconclusive outcomes.
+    items: { $ref: "#/definitions/claim" }
+  impact:
+    type: object
+    additionalProperties: false
+    description: Keep working-software evidence separate from external impact.
+    properties:
+      technical: { type: string }
+      scientific: { type: string }
+      organizational: { type: string }
+      user: { type: string }
+      business: { type: string }
+      externally_demonstrated:
+        type: boolean
+        description: True only if users/deployment/publication/measurable outcome exist.
+  outputs:
+    type: array
+    description: Poster, paper, demo, repository, presentation, deployed product.
+    items: { type: string }
+
+  # --- Ownership & evidence ----------------------------------------------
+  ownership_boundary:
+    type: string
+    description: Controlled ownership vocabulary (see steering).
+    enum: [built, implemented, designed, developed, co-developed, directed, contributed, supported, investigated, proposed, validated]
+  evidence:
+    type: array
+    description: Pointers to primary/secondary/tertiary evidence.
+    items: { $ref: "#/definitions/evidence_item" }
+
+  # --- Repo provenance (audit-specific) ----------------------------------
+  remote_origin:
+    type: string
+    description: Canonical git remote URL, or 'none' if no remote.
+  repo_locations:
+    type: array
+    description: All local clones found. First is the canonical (freshest) one.
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        path: { type: string }
+        is_canonical: { type: boolean }
+        last_commit_date: { type: string }
+        note: { type: string }
+
+  # --- Routing metadata ---------------------------------------------------
+  confidentiality:
+    type: string
+    enum: [public, private, details-restricted]
+  academic_relevance:
+    type: string
+    enum: [high, medium, low]
+  industry_relevance:
+    type: string
+    enum: [high, medium, low]
+  cv_exclusion:
+    type: boolean
+    description: >
+      When true, this record is intentionally withheld from CV/dossier outputs
+      (internal-only or in-progress) even though it is a valid experience record.
+      Optional; absence is treated as not excluded.
+
+  # --- Lifecycle ----------------------------------------------------------
+  last_updated:
+    type: string
+    description: ISO date of last modification to this record.
+  claim_history:
+    type: array
+    description: Append-only log so ongoing work matures without rewriting history.
+    items:
+      type: object
+      additionalProperties: false
+      properties:
+        date: { type: string }
+        change: { type: string }
+        superseded_claim: { type: string }
+  needs_verification:
+    type: array
+    description: Specific questions only the user can answer. Non-blocking.
+    items: { type: string }
+
+definitions:
+  evidence_confidence:
+    type: string
+    description: How well-supported a claim is.
+    enum: [commit-proven, test-proven, doc-claimed, firsthand, unverified]
+  claim:
+    type: object
+    additionalProperties: false
+    required: [statement, evidence_confidence]
+    properties:
+      claim_id:
+        type: string
+        description: >
+          Optional, permanent claim identity. Format
+          <record_id>/c<NNN>, e.g. PROJ-alpha/c001. The prefix must equal the
+          enclosing record's record_id (asserted by tests). Opaque: the number
+          is assignment order, not array position, and carries no meaning.
+          Never reused, renamed, or reassigned; a superseded claim keeps its ID
+          in claim_history lineage. Approvals in approvals/ reference claims
+          only through this ID.
+        pattern: "^[A-Z]+-[a-z0-9-]+/c[0-9]{3}$"
+      statement:
+        type: string
+        description: A single factual claim. No resume embellishment.
+      evidence_confidence: { $ref: "#/definitions/evidence_confidence" }
+      pointer:
+        type: string
+        description: Commit hash, file path, log line, or document reference.
+  evidence_item:
+    type: object
+    additionalProperties: false
+    required: [kind, reference, tier]
+    properties:
+      kind:
+        type: string
+        enum: [repo, commit, test-log, result-file, document, presentation, email, program-record, readme, firsthand]
+      reference:
+        type: string
+        description: Path, hash, URL, or description. Secrets by filename only.
+      tier:
+        type: string
+        enum: [primary, secondary, tertiary]
