@@ -1,0 +1,263 @@
+# CV Evidence Bank — Resume Approval Registry Schema (v0.1)
+#
+# Validates approvals/resume-approvals.yaml. The registry records exact text the
+# user wrote (or rewrote) and attested for rendering. It is NOT a source of
+# facts: records/*.yaml stays canonical.
+#
+# Two separate questions, two separate mechanisms:
+#   - Validity (here + tests): is this approval still bound to the same
+#     canonical facts it was approved against? Each approval pins fingerprints
+#     of its source claims and of the record fields it relies on. Any change
+#     makes it stale.
+#   - Eligibility (exporter, every export): may this approval be rendered now?
+#     Canonical vetoes (confidentiality, cv_exclusion, evidence_confidence,
+#     status rules) override any approval. Veto fields must not be pinned as
+#     source_fields, so a veto never masquerades as staleness.
+#
+# Attestation, not verification: status "approved" records that the user is
+# asserted to have approved the exact text. This file cannot prove a human
+# approved anything; the mechanism that makes an attestation trustworthy is
+# decided outside this schema (see approval_evidence). Only status "approved"
+# is ever export-eligible. An agent-transcribed entry can only be "pending"
+# (or "revoked"): it becomes "approved" only when the user records the
+# approval themselves (recorded_by: user).
+#
+# Fingerprints are lowercase hex sha256 of:
+#   - text / statement: the UTF-8 string as parsed by yaml.safe_load;
+#   - record fields: canonical JSON (json.dumps(..., sort_keys=True,
+#     ensure_ascii=False, separators=(",", ":"))) of an envelope that keeps
+#     absence distinct from null and false:
+#       present -> {"present": true, "value": <parsed value>}
+#       absent  -> {"present": false}
+#     A path that passes through a non-mapping (e.g. into a list) is invalid.
+#
+# JSON Schema draft-07 expressed in YAML, additionalProperties: false throughout.
+
+$schema: "http://json-schema.org/draft-07/schema#"
+title: ResumeApprovalRegistry
+type: object
+additionalProperties: false
+required: [registry_version, bullets, entry_labels]
+
+properties:
+  registry_version:
+    type: integer
+    enum: [1]
+  bullets:
+    type: array
+    description: Exact-text resume bullets, each bound to canonical claim_ids and record fields.
+    items: { $ref: "#/definitions/bullet_approval" }
+  entry_labels:
+    type: array
+    description: >
+      Exact-text presentation metadata for a record's resume entry. Needed
+      because records may hold 'unknown' or free-form values that must never
+      render.
+    items: { $ref: "#/definitions/entry_label_approval" }
+
+definitions:
+  approval_id:
+    type: string
+    description: Permanent, opaque, never reused. Shared namespace for bullets and labels.
+    pattern: "^APR-[0-9]{4}$"
+  record_id:
+    type: string
+    pattern: "^[A-Z]+-[a-z0-9-]+$"
+  exact_text:
+    type: string
+    description: >
+      Single line, no leading/trailing whitespace (the ATS loader trims strings,
+      so surrounding whitespace would make rendered text differ from approved
+      text).
+    minLength: 1
+    pattern: "^\\S(?:[^\\n\\r]*\\S)?$"
+  iso_date:
+    type: string
+    pattern: "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"
+  year_month:
+    type: string
+    pattern: "^[0-9]{4}-(0[1-9]|1[0-2])$"
+  sha256:
+    type: string
+    pattern: "^[0-9a-f]{64}$"
+
+  source_claim:
+    type: object
+    additionalProperties: false
+    required: [claim_id, statement_sha256]
+    properties:
+      claim_id:
+        type: string
+        pattern: "^[A-Z]+-[a-z0-9-]+/c[0-9]{3}$"
+      statement_sha256: { $ref: "#/definitions/sha256" }
+
+  source_field:
+    type: object
+    additionalProperties: false
+    required: [path, value_sha256]
+    description: >
+      A record-level field the approved text relies on, as a dotted path into
+      the approval's own record (e.g. ownership_boundary, dates.start,
+      scale.commits). Claim arrays are referenced through source_claims, and
+      eligibility-veto fields are rejected by tests.
+    properties:
+      path:
+        type: string
+        pattern: "^[a-z_][a-z0-9_]*(\\.[a-z_][a-z0-9_]*)*$"
+      value_sha256: { $ref: "#/definitions/sha256" }
+
+  approval_evidence:
+    type: object
+    additionalProperties: false
+    required: [kind, reference, recorded_by]
+    description: >
+      Where the user's approval of this exact text can be found. This is an
+      attestation pointer, not proof.
+    properties:
+      kind:
+        type: string
+        enum: [user-message, user-document, user-commit]
+      reference:
+        type: string
+        minLength: 1
+        description: A dated, specific locator (message date/thread, document path, or commit SHA).
+      recorded_by:
+        type: string
+        enum: [user, agent-transcription]
+        description: >
+          Who typed this entry. agent-transcription means an agent copied the
+          user's verbatim text; it never means an agent wrote or approved the
+          text, and such an entry cannot carry status approved.
+
+  lifecycle:
+    description: Lifecycle fields shared by every approval.
+    type: object
+    properties:
+      approved_on: { $ref: "#/definitions/iso_date" }
+      approval_evidence: { $ref: "#/definitions/approval_evidence" }
+      status:
+        type: string
+        description: >
+          pending = recorded but not approved (never export-eligible);
+          approved = user-attested and export-eligible subject to vetoes;
+          revoked = withdrawn, kept for lineage.
+        enum: [pending, approved, revoked]
+      revoked_on: { $ref: "#/definitions/iso_date" }
+      revocation_reason: { type: string, minLength: 1 }
+      supersedes:
+        $ref: "#/definitions/approval_id"
+        description: >
+          The revoked approval this one replaces. Same kind and record_id
+          (asserted by tests). Approved text is never edited in place.
+    allOf:
+      - if:
+          properties: { status: { const: revoked } }
+        then:
+          required: [revoked_on, revocation_reason]
+        else:
+          not:
+            anyOf:
+              - required: [revoked_on]
+              - required: [revocation_reason]
+      - if:
+          required: [approval_evidence]
+          properties:
+            approval_evidence:
+              required: [recorded_by]
+              properties: { recorded_by: { const: agent-transcription } }
+        then:
+          properties: { status: { enum: [pending, revoked] } }
+
+  bullet_approval:
+    allOf:
+      - $ref: "#/definitions/lifecycle"
+      - type: object
+        additionalProperties: false
+        required:
+          [approval_id, record_id, kind, text, text_sha256, source_claims, source_fields, authorship, approved_on, approval_evidence, status]
+        properties:
+          approval_id: { $ref: "#/definitions/approval_id" }
+          record_id: { $ref: "#/definitions/record_id" }
+          kind:
+            type: string
+            description: Pilot is limited to project bullets.
+            enum: [project_bullet]
+          text: { $ref: "#/definitions/exact_text" }
+          text_sha256: { $ref: "#/definitions/sha256" }
+          source_claims:
+            type: array
+            minItems: 1
+            description: One or more canonical claims of the same record this bullet relies on.
+            items: { $ref: "#/definitions/source_claim" }
+          source_fields:
+            type: array
+            minItems: 1
+            description: Record-level fields the bullet relies on. Tests require a baseline set.
+            items: { $ref: "#/definitions/source_field" }
+          authorship:
+            type: string
+            description: >
+              Asserted, not verified. M1 accepts only text the user wrote or
+              rewrote; there is no value for agent-drafted text.
+            enum: [user-written, user-rewritten]
+          approved_on: {}
+          approval_evidence: {}
+          status: {}
+          revoked_on: {}
+          revocation_reason: {}
+          supersedes: {}
+          note: { type: string }
+
+  entry_label_approval:
+    allOf:
+      - $ref: "#/definitions/lifecycle"
+      - type: object
+        additionalProperties: false
+        required:
+          [approval_id, record_id, section, title, organization, dates, date_basis, as_of, source_fields, approved_on, approval_evidence, status]
+        properties:
+          approval_id: { $ref: "#/definitions/approval_id" }
+          record_id: { $ref: "#/definitions/record_id" }
+          section:
+            type: string
+            description: ATS resume section. Tests restrict the pilot to projects.
+            enum: [experience, projects, leadership, education]
+          title: { $ref: "#/definitions/exact_text" }
+          organization: { $ref: "#/definitions/exact_text" }
+          location:
+            $ref: "#/definitions/exact_text"
+            description: Optional; omit where no location applies.
+          dates:
+            type: object
+            additionalProperties: false
+            required: [start, end]
+            description: >
+              Display dates only (YYYY-MM). end: null renders as "Present" in
+              ATS, so use null only for genuinely ongoing work.
+            properties:
+              start: { $ref: "#/definitions/year_month" }
+              end:
+                oneOf:
+                  - { $ref: "#/definitions/year_month" }
+                  - { type: "null" }
+          date_basis:
+            type: string
+            description: >
+              What the displayed range measures. Whether a non-engagement basis
+              may render as a plain range is an exporter decision.
+            enum: [engagement-period, event-dates, commit-activity]
+          as_of:
+            $ref: "#/definitions/iso_date"
+            description: Date on which the label's facts were current when approved.
+          source_fields:
+            type: array
+            minItems: 1
+            description: Record-level fields the label relies on. Tests require a baseline set.
+            items: { $ref: "#/definitions/source_field" }
+          approved_on: {}
+          approval_evidence: {}
+          status: {}
+          revoked_on: {}
+          revocation_reason: {}
+          supersedes: {}
+          note: { type: string }

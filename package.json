@@ -9,8 +9,11 @@
     "start": "next start -H 0.0.0.0 -p 3847",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "tsx --test tests/**/*.test.ts",
-    "compile": "tsx src/cli.ts"
+    "test": "tsx --test \"tests/**/*.test.ts\"",
+    "compile": "tsx src/cli.ts",
+    "bridge": "tsx src/bridge/cli.ts",
+    "bridge:offline": "sh scripts/bridge-offline.sh",
+    "test:offline": "sh scripts/offline-exec.sh -- npm test"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

@@ -14,6 +14,11 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # The checks run Python isolated (-I), which ignores packages installed for one user only.
+      - run: |
+          python3 -m venv "$RUNNER_TEMP/pdf-tools"
+          "$RUNNER_TEMP/pdf-tools/bin/pip" install pymupdf
+          echo "BRIDGE_PYTHON=$RUNNER_TEMP/pdf-tools/bin/python" >> "$GITHUB_ENV"
       - run: npm test
       - run: npm run lint
       - run: npm run typecheck
